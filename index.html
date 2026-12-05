@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIM (Korean in Malaysia) | 말레이시아 한인 비즈니스 · 채용 · 생활정보 포털</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard & Noto Sans KR -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            kimNavy: {
+              DEFAULT: '#0F2942',
+              light: '#1B3F63',
+              dark: '#091A2B',
+            },
+            kimEmerald: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              200: '#99F6E4',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: clip;
+    }
+    /* 데스크톱 좌·우측 사이드바 스크롤 고정 동기화 */
+    .desktop-sidebar-rail {
+      will-change: transform;
+      transition: transform 0.06s linear;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 41, 66, 0.68);
+      backdrop-filter: blur(4px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 sm:pb-0">
+
+  <!-- ===================================================================== -->
+  <!-- 공통 상단 브랜드 헤더 & 3단 전환 탭 (업체 · 구인구직 · 생활정보 + 광고안내) -->
+  <!-- ===================================================================== -->
+  <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200/90 shadow-2xs">
+    <div class="max-w-[1380px] mx-auto px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <a href="#" onclick="navigateTo('portal', 'directory'); return false;" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0F2942] to-[#0D9488] flex items-center justify-center text-white font-extrabold text-lg shadow-xs group-hover:scale-105 transition">
+          K
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-[#0F2942]">KIM</span>
+            <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">Korean in Malaysia</span>
+          </div>
+          <p class="text-[10px] text-slate-500 font-medium leading-none mt-0.5">koreaninmalaysia.com</p>
+        </div>
+      </a>
+
+      <!-- 데스크톱/태블릿 3단 메인 모드 전환 탭 -->
+      <nav aria-label="메인 서비스 메뉴" class="hidden sm:flex items-center gap-1 p-1 rounded-2xl bg-slate-100 border border-slate-200/80">
+        <button type="button" id="navTab_directory" onclick="navigateTo('portal', 'directory')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0F2942] text-white shadow-2xs transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-building text-[11px]"></i>
+          <span>업체</span>
+        </button>
+        <button type="button" id="navTab_jobs" onclick="navigateTo('portal', 'jobs')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0F2942] transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-briefcase text-[11px]"></i>
+          <span>구인구직</span>
+        </button>
+        <button type="button" id="navTab_living" onclick="navigateTo('portal', 'living')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0F2942] transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-book-open text-[11px]"></i>
+          <span>생활정보</span>
+        </button>
+      </nav>
+
+      <!-- 우측 광고·입점 안내 버튼 -->
+      <button type="button" id="headerAdGuideBtn" onclick="navigateTo('advertise')" class="px-3.5 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs sm:text-sm font-extrabold shadow-2xs transition flex items-center gap-1.5 shrink-0">
+        <i class="fa-solid fa-bullhorn text-xs"></i>
+        <span>광고 · 입점 안내</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: 메인 포털 화면 (PC 3단 아키텍처 + 모바일 반응형 최적화) -->
+  <!-- ===================================================================== -->
+  <div id="mainPortalView" class="flex-1 max-w-[1380px] w-full mx-auto px-3.5 sm:px-5 pt-4 pb-12 animate-fadeIn">
+
+    <!-- 모바일/태블릿(<lg) 전용 접이식 유틸리티 퀵바 (환율 계산기 / SSM·주의번호 조회) -->
+    <div class="lg:hidden mb-3.5 space-y-2">
+      <div class="grid grid-cols-2 gap-2">
+        <button 
+          type="button" 
+          id="mobileUtilBtn_rate" 
+          onclick="toggleMobileUtility('rate')" 
+          class="py-2.5 px-3 rounded-2xl bg-white border border-slate-200 hover:border-[#0D9488] text-xs font-extrabold text-[#0F2942] shadow-2xs flex items-center justify-between transition"
+        >
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-coins text-amber-500"></i> 환율 계산기</span>
+          <span class="text-[11px] font-bold text-[#0D9488]">1RM≈315원 <i id="mobileUtilChevron_rate" class="fa-solid fa-chevron-down ml-0.5 text-[10px]"></i></span>
+        </button>
+
+        <button 
+          type="button" 
+          id="mobileUtilBtn_ssm" 
+          onclick="toggleMobileUtility('ssm')" 
+          class="py-2.5 px-3 rounded-2xl bg-white border border-slate-200 hover:border-[#0D9488] text-xs font-extrabold text-[#0F2942] shadow-2xs flex items-center justify-between transition"
+        >
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-[#0D9488]"></i> SSM·주의번호 조회</span>
+          <i id="mobileUtilChevron_ssm" class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+        </button>
+      </div>
+
+      <!-- 모바일 접이식 환율 패널 -->
+      <div id="mobileUtilPanel_rate" class="hidden bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-2 animate-fadeIn">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-extrabold text-[#0F2942]">실시간 MYR ↔ KRW 환율 계산</span>
+          <span class="text-[11px] font-bold text-[#0D9488]">1 MYR ≈ 315 KRW</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex-1 relative">
+            <span class="absolute left-2.5 top-2 text-xs font-extrabold text-[#0D9488]">RM</span>
+            <input type="number" id="mobileMyrInput" value="100" oninput="syncCurrencyFrom('mobile', 'myr')" class="w-full pl-9 pr-2 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold" />
+          </div>
+          <i class="fa-solid fa-right-left text-slate-400 text-xs"></i>
+          <div class="flex-1 relative">
+            <span class="absolute left-2.5 top-2 text-xs font-extrabold text-slate-400">₩</span>
+            <input type="number" id="mobileKrwInput" value="31500" oninput="syncCurrencyFrom('mobile', 'krw')" class="w-full pl-6 pr-2 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold" />
+          </div>
+        </div>
+        <div class="flex items-center gap-1 text-[11px]">
+          <button type="button" onclick="addQuickMyr(100)" class="flex-1 py-1 rounded-lg bg-slate-100 hover:bg-[#F0FDFA] hover:text-[#0D9488] font-bold text-slate-700">+100 RM</button>
+          <button type="button" onclick="addQuickMyr(500)" class="flex-1 py-1 rounded-lg bg-slate-100 hover:bg-[#F0FDFA] hover:text-[#0D9488] font-bold text-slate-700">+500 RM</button>
+          <button type="button" onclick="addQuickMyr(1000)" class="flex-1 py-1 rounded-lg bg-slate-100 hover:bg-[#F0FDFA] hover:text-[#0D9488] font-bold text-slate-700">+1,000 RM</button>
+          <button type="button" onclick="resetQuickMyr()" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 font-extrabold">초기화</button>
+        </div>
+      </div>
+
+      <!-- 모바일 접이식 SSM 조회 패널 -->
+      <div id="mobileUtilPanel_ssm" class="hidden bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-2 animate-fadeIn">
+        <div class="flex gap-1.5">
+          <input type="text" id="mobileSsmInput" onkeydown="if(event.key==='Enter') runSsmLookup('mobile')" placeholder="사업자번호 또는 전화번호 입력" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
+          <button type="button" onclick="runSsmLookup('mobile')" class="px-3 py-1.5 rounded-xl bg-[#0F2942] text-white text-xs font-extrabold shrink-0">조회</button>
+        </div>
+        <div id="mobileSsmResult" class="text-[11px] flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="fillAndLookup('202401012345', 'mobile')" class="px-2 py-0.5 rounded bg-[#F0FDFA] text-[#0D9488] font-bold border border-[#99F6E4]">✓ 정식 등록번호 예시</button>
+          <button type="button" onclick="fillAndLookup('011-9999-0000', 'mobile')" class="px-2 py-0.5 rounded bg-rose-50 text-rose-600 font-bold border border-rose-200">! 주의 연락처 예시</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PC 와이드 3단 레이아웃 컨테이너 (좌측 고정 유틸리티 + 중앙 메인 피드 + 우측 고정 사이드 배너) -->
+    <div class="flex flex-col lg:flex-row items-start justify-center gap-5">
+
+      <!-- ================================================================= -->
+      <!-- [PC 전용 좌측 고정 사이드바] 환율 계산기 & 정식 사업자·주의번호 조회 -->
+      <!-- ================================================================= -->
+      <aside id="leftSidebarRail" aria-label="생활 유틸리티 사이드바" class="desktop-sidebar-rail hidden lg:flex flex-col gap-3.5 w-[275px] shrink-0 z-20">
+        
+        <!-- 위젯 1: 실시간 MYR <-> KRW 환율 계산기 (누적 합산 + 초기화) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#0F2942] flex items-center gap-1.5">
+              <i class="fa-solid fa-coins text-amber-500"></i> 실시간 환율 계산기
+            </span>
+            <button type="button" onclick="resetQuickMyr()" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+              초기화
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="relative">
+              <span class="absolute left-3 top-2 text-xs font-extrabold text-[#0D9488]">RM</span>
+              <input type="number" id="myrInput" value="100" oninput="syncCurrencyFrom('desktop', 'myr')" class="w-full pl-10 pr-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold text-[#0F172A] focus:outline-none focus:border-[#0D9488]" />
+            </div>
+            <div class="relative">
+              <span class="absolute left-3 top-2 text-xs font-extrabold text-slate-400">₩</span>
+              <input type="number" id="krwInput" value="31500" oninput="syncCurrencyFrom('desktop', 'krw')" class="w-full pl-7 pr-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold text-[#0F172A] focus:outline-none focus:border-[#0D9488]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1 text-[11px]">
+            <button type="button" onclick="addQuickMyr(100)" class="py-1 rounded-lg bg-slate-100 hover:bg-[#F0FDFA] hover:text-[#0D9488] font-bold text-slate-700 transition">+100 RM</button>
+            <button type="button" onclick="addQuickMyr(500)" class="py-1 rounded-lg bg-slate-100 hover:bg-[#F0FDFA] hover:text-[#0D9488] font-bold text-slate-700 transition">+500 RM</button>
+            <button type="button" onclick="addQuickMyr(1000)" class="py-1 rounded-lg bg-slate-100 hover:bg-[#F0FDFA] hover:text-[#0D9488] font-bold text-slate-700 transition">+1,000 RM</button>
+          </div>
+          <p class="text-[10px] text-slate-400 text-right">기준 환율: 1 MYR ≈ 315 KRW</p>
+        </div>
+
+        <!-- 위젯 2: 정식 사업자 · 주의번호 즉시 조회 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#0F2942] flex items-center gap-1.5">
+              <i class="fa-solid fa-shield-halved text-[#0D9488]"></i> 사업자 · 주의번호 조회
+            </span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">사기예방</span>
+          </div>
+
+          <div class="flex gap-1.5">
+            <input 
+              type="text" 
+              id="ssmLookupInput" 
+              onkeydown="if(event.key==='Enter') runSsmLookup('desktop')"
+              placeholder="사업자번호 또는 전화번호" 
+              class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#0D9488]"
+            />
+            <button type="button" onclick="runSsmLookup('desktop')" class="px-3 py-1.5 rounded-xl bg-[#0F2942] hover:bg-[#1B3F63] text-white text-xs font-extrabold shrink-0">
+              조회
+            </button>
+          </div>
+
+          <div id="ssmLookupResult" class="text-[11px] flex flex-wrap items-center gap-1.5 leading-relaxed">
+            <span class="text-slate-400">예시:</span>
+            <button type="button" onclick="fillAndLookup('202401012345', 'desktop')" class="px-2 py-0.5 rounded bg-[#F0FDFA] text-[#0D9488] font-bold border border-[#99F6E4]">✓ 정식 등록번호</button>
+            <button type="button" onclick="fillAndLookup('011-9999-0000', 'desktop')" class="px-2 py-0.5 rounded bg-rose-50 text-rose-600 font-bold border border-rose-200">! 주의번호</button>
+          </div>
+        </div>
+
+        <!-- 빠른 정착 가이드 바로가기 미니 카드 -->
+        <div onclick="navigateTo('portal', 'living')" class="cursor-pointer bg-gradient-to-br from-[#0F2942] to-[#1B3F63] rounded-2xl p-4 text-white shadow-2xs hover:opacity-95 transition space-y-1.5">
+          <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#0D9488] text-white">SETTLEMENT GUIDE</span>
+          <p class="text-xs font-extrabold leading-snug">주재원·가족 정착 체크리스트</p>
+          <p class="text-[11px] text-slate-300 leading-relaxed">국제학교 입학부터 콘도 2+1 보증금 계약까지 한눈에 확인하세요.</p>
+          <span class="inline-block text-[11px] font-extrabold text-[#99F6E4] pt-0.5">생활정보 바로가기 →</span>
+        </div>
+
+      </aside>
+
+      <!-- ================================================================= -->
+      <!-- [중앙 메인 피드] 상단 히어로 배너 -> 16대 업종 그리드 -> 디렉토리/채용/생활정보 -->
+      <!-- ================================================================= -->
+      <main class="flex-1 w-full min-w-0 space-y-4 sm:space-y-5">
+
+        <!-- 1-1. 상단 메인 히어로 배너 슬롯 (SLOT A) -->
+        <section aria-label="프리미엄 히어로 배너" class="rounded-3xl overflow-hidden bg-gradient-to-br from-[#091A2B] via-[#0F2942] to-[#0D9488] text-white p-5 sm:p-6 shadow-sm border border-[#1B3F63] relative">
+          <div id="heroBannerBody" class="max-w-2xl space-y-2"></div>
+          <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+            <div id="heroDots" class="flex items-center gap-1.5"></div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="navigateTo('advertise'); selectAdSlot('A', false);" class="text-[11px] font-bold text-[#99F6E4] hover:underline">
+                이 자리(SLOT A) 광고 문의 →
+              </button>
+              <button type="button" onclick="prevHero()" aria-label="이전 배너" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" onclick="nextHero()" aria-label="다음 배너" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SUB-VIEW 1A: [업체] 16대 업종 한인 비즈니스 디렉토리 -->
+        <!-- =============================================================== -->
+        <div id="subView_directory" class="space-y-4 animate-fadeIn">
+          
+          <!-- 16개 세부 업종 4x4 그리드 + 검색창 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-[#0F2942]">말레이시아 한인 16대 업종 디렉토리</h2>
+                <p class="text-[11px] text-slate-500">주요 생활 필수 업종(에메랄드 강조) 및 전체 16개 분야를 바로 선택하세요.</p>
+              </div>
+              <div class="relative sm:w-64">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-2.5"></i>
+                <input 
+                  type="text" 
+                  id="bizSearchInput" 
+                  oninput="renderDirectoryList()" 
+                  placeholder="업체명, 지역(몽키아라·PJ) 검색..." 
+                  class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#0D9488] bg-slate-50 focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <!-- 4x4 (16개 업종) 그리드 컨테이너 -->
+            <div id="categoryGrid16" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </section>
+
+          <!-- 디렉토리 결과 헤더 & 정식 사업자 필터 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="flex items-center gap-2">
+              <span id="currentCategoryTitle" class="text-sm sm:text-base font-extrabold text-[#0F2942]">전체 업종 (16대 분야)</span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">
+                총 <span id="bizCountBadge">0</span>곳
+              </span>
+              <button type="button" id="resetCatBtn" onclick="selectBizCategory('전체')" class="hidden text-[11px] font-bold text-slate-500 hover:text-[#0F2942] underline">
+                전체보기
+              </button>
+            </div>
+            <div class="flex items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-600">
+                <input type="checkbox" id="ssmOnlyCheckbox" onchange="renderDirectoryList()" class="rounded text-[#0D9488] focus:ring-[#0D9488]" />
+                <span>정식 사업자 인증만</span>
+              </label>
+              <button type="button" onclick="navigateTo('advertise'); selectAdSlot('B', false);" class="text-xs font-extrabold text-[#0D9488] hover:underline">
+                업종 맨 윗줄(SLOT B) 입점 →
+              </button>
+            </div>
+          </div>
+
+          <!-- 업체 카드 리스트 (SLOT B 스폰서 + 일반 인증 업체) -->
+          <div id="businessListContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SUB-VIEW 1B: [구인구직] 말레이시아 한인 채용관 -->
+        <!-- =============================================================== -->
+        <div id="subView_jobs" class="hidden space-y-4 animate-fadeIn">
+          <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-[#0F2942]">말레이시아 한인 구인구직 · 채용관</h2>
+                <p class="text-xs text-slate-600">EP 취업비자 지원 공고 및 현지 법인·한인 기업 채용 정보를 리크루터와 바로 상담하세요.</p>
+              </div>
+              <div class="flex items-center gap-1.5" id="jobFilterChips"></div>
+            </div>
+          </section>
+
+          <div id="jobsListContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SUB-VIEW 1C: [생활정보] 주재원·가족 정착 가이드 & 체크리스트 -->
+        <!-- =============================================================== -->
+        <div id="subView_living" class="hidden space-y-5 animate-fadeIn">
+          
+          <!-- 입국 시기별 인터랙티브 정착 체크리스트 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-[#0F2942]">입국 시기별 정착 체크리스트</h2>
+                <p class="text-xs text-slate-600">단계별 준비 항목을 체크하고 우측 버튼으로 관련 정식 인증 업체를 바로 확인하세요.</p>
+              </div>
+              <div class="bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 min-w-[175px]">
+                <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                  <span class="text-slate-600">준비 진행률</span>
+                  <span id="checklistProgressText" class="text-[#0D9488]">0%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div id="checklistProgressBar" class="h-full bg-[#0D9488] transition-all duration-300" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="checklistStageTabs" class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100"></div>
+            <div id="checklistItemsBox" class="space-y-2"></div>
+          </section>
+        </div>
+
+      </main>
+
+      <!-- ================================================================= -->
+      <!-- [PC 전용 우측 고정 사이드 추천 배너] SLOT D (월 RM 350 · 2곳) -->
+      <!-- ================================================================= -->
+      <aside id="rightSidebarRail" aria-label="PC 우측 추천 파트너 배너" class="desktop-sidebar-rail hidden lg:flex flex-col gap-3.5 w-[240px] shrink-0 z-20">
+        <div class="flex items-center justify-between px-1 text-[11px] font-extrabold text-slate-400">
+          <span>추천 파트너 · PC 우측 배너</span>
+          <button type="button" onclick="navigateTo('advertise'); selectAdSlot('D', false);" class="text-[#0D9488] hover:underline">
+            입점안내 →
+          </button>
+        </div>
+
+        <!-- SLOT D 구좌 1: 법인설립 · 세무/비자 컨설팅 -->
+        <div onclick="openBusinessModal(5)" class="cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-[#0D9488] p-4 shadow-2xs hover:shadow-md transition group space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#0F2942] text-[#99F6E4]">SLOT D · 추천</span>
+            <span class="text-[10px] font-extrabold text-[#0D9488]">✓ 정식사업자 인증</span>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-[#0D9488] mb-0.5">비자 · 법인설립 전문</p>
+            <h3 class="text-sm font-extrabold text-[#0F2942] group-hover:text-[#0D9488] leading-snug transition">
+              KL 원스톱 비자·법인 컨설팅
+            </h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            말레이시아 법인 설립, EP 취업비자, MM2H 및 외식·학원 라이선스 정식 대행
+          </p>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-extrabold text-[#0F2942] group-hover:text-[#0D9488]">
+            <span>상세보기 · 카톡상담</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </div>
+        </div>
+
+        <!-- SLOT D 구좌 2: 국제학교 · 입학 컨설팅 -->
+        <div onclick="openBusinessModal(4)" class="cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-[#0D9488] p-4 shadow-2xs hover:shadow-md transition group space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#0F2942] text-[#99F6E4]">SLOT D · 추천</span>
+            <span class="text-[10px] font-extrabold text-[#0D9488]">✓ 정식사업자 인증</span>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-[#0D9488] mb-0.5">국제학교 · 유학 가디언</p>
+            <h3 class="text-sm font-extrabold text-[#0F2942] group-hover:text-[#0D9488] leading-snug transition">
+              브릿지 국제학교 입학·유학원
+            </h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            MKIS·GIS·ISP·BSKL 입학 시험 대비 및 학교 투어 통역 원스톱 케어
+          </p>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-extrabold text-[#0F2942] group-hover:text-[#0D9488]">
+            <span>상세보기 · 카톡상담</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </div>
+        </div>
+
+        <!-- PC 우측 배너 모집 안내 카드 -->
+        <div onclick="navigateTo('advertise'); selectAdSlot('D', false);" class="cursor-pointer rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] hover:bg-[#CCFBF1]/60 p-3.5 transition space-y-1.5">
+          <p class="text-xs font-extrabold text-[#0F2942]">PC 우측 고정 배너 모집</p>
+          <p class="text-[11px] text-slate-600 leading-relaxed">월 RM 350 실속형 자리 · 첫 입점 시 배너 무료 제작 지원</p>
+          <span class="inline-block w-full text-center py-1.5 rounded-xl bg-[#0D9488] text-white text-[11px] font-extrabold mt-1">
+            광고 위치 미리보기 →
+          </span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: 업그레이드된 광고 안내 화면 (SLOT A · B · C · D 4개 자리) -->
+  <!-- ===================================================================== -->
+  <div id="advertiseView" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-5 sm:py-8 space-y-7 animate-fadeIn">
+
+    <!-- 최상단 빵부스러기 & 명확한 '← 메인으로 돌아가기' 바 -->
+    <div class="flex items-center justify-between gap-3 bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-2xs">
+      <button 
+        type="button" 
+        onclick="navigateTo('portal', 'directory')" 
+        class="px-3.5 py-2 rounded-xl bg-[#0F2942] hover:bg-[#1B3F63] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2 shadow-2xs"
+      >
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>메인으로 돌아가기</span>
+      </button>
+      <span class="text-xs sm:text-sm font-extrabold text-[#0D9488]">KIM 광고 · 입점 안내</span>
+    </div>
+
+    <!-- 히어로 소개 -->
+    <section class="space-y-2 text-center sm:text-left">
+      <span class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">
+        말레이시아 교민 사장님을 위한 가장 쉽고 투명한 온라인 홍보
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] leading-snug">
+        첫 입점 시 배너 무료 제작 지원 · 복잡한 절차 없이 바로 시작하세요
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600">
+        아래 실제 KIM 화면 미리보기에서 모바일과 PC 화면의 광고 노출 위치를 직접 비교하고 원하시는 홍보 자리를 선택해 보세요.
+      </p>
+    </section>
+
+    <!-- 실제 메인화면 기반 광고 노출 위치 미리보기 -->
+    <section aria-label="실제 화면 광고 위치 미리보기" class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-5">
+      
+      <!-- 헤더 & 모바일 / PC 화면 전환 탭 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold text-[#0D9488] tracking-wider uppercase block mb-0.5">LIVE PLACEMENT PREVIEW</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2942]">실제 KIM 화면에서 내 광고가 보이는 위치</h2>
+        </div>
+
+        <div role="tablist" class="inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200 self-start sm:self-auto">
+          <button 
+            type="button" 
+            id="adDeviceBtn_mobile" 
+            onclick="setAdPreviewDevice('mobile')" 
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0F2942] text-white shadow-2xs transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-mobile-screen"></i>
+            <span>모바일 화면 (방문자 80%+)</span>
+          </button>
+          <button 
+            type="button" 
+            id="adDeviceBtn_pc" 
+            onclick="setAdPreviewDevice('pc')" 
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0F2942] transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-desktop"></i>
+            <span>PC 컴퓨터 화면</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4개 광고 자리 선택기 (SLOT A · B · C · D) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <button type="button" id="adPill_A" onclick="selectAdSlot('A')" class="text-left p-3.5 rounded-2xl border-2 border-[#0D9488] bg-[#F0FDFA] shadow-2xs transition">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#0F2942] text-[#99F6E4]">SLOT A · 첫 화면</span>
+            <span class="text-xs sm:text-sm font-extrabold text-[#0D9488]">월 RM 1,200</span>
+          </div>
+          <p class="text-sm font-extrabold text-[#0F2942]">상단 메인 배너</p>
+        </button>
+
+        <button type="button" id="adPill_B" onclick="selectAdSlot('B')" class="text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0D9488] transition">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">SLOT B · 업종 상단</span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-700">월 RM 600</span>
+          </div>
+          <p class="text-sm font-extrabold text-[#0F2942]">업종별 최상단 고정</p>
+        </button>
+
+        <button type="button" id="adPill_C" onclick="selectAdSlot('C')" class="text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0D9488] transition">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">SLOT C · 생활정보</span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-700">월 RM 450</span>
+          </div>
+          <p class="text-sm font-extrabold text-[#0F2942]">정착 가이드 하단 추천</p>
+        </button>
+
+        <button type="button" id="adPill_D" onclick="selectAdSlot('D')" class="text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0D9488] transition">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">SLOT D · PC 우측</span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-700">월 RM 350</span>
+          </div>
+          <p class="text-sm font-extrabold text-[#0F2942]">PC 사이드 날개 배너</p>
+        </button>
+      </div>
+
+      <!-- 실제 KIM 메인화면 축소판 목업 + 동기화 상세 설명 카드 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- 좌측(7컬럼): 실제 koreaninmalaysia.com 모바일/PC 디바이스 프레임 -->
+        <div class="lg:col-span-7 rounded-2xl bg-slate-100 border border-slate-200 p-3 sm:p-4 flex justify-center">
+          <div id="adMockupContainer" class="w-full flex justify-center"></div>
+        </div>
+
+        <!-- 우측(5컬럼): 선택한 자리 상세 설명 & 즉시 문의 카드 -->
+        <div id="adSlotDetailCard" class="lg:col-span-5 rounded-2xl bg-[#F0FDFA] border-2 border-[#0D9488] p-4 sm:p-5 space-y-3.5 animate-fadeIn"></div>
+
+      </div>
+    </section>
+
+    <!-- 4대 광고 자리 한눈에 비교표 (추천 업종 컬럼 제거) -->
+    <section aria-label="4대 광고 상품 한눈에 비교" class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2942]">KIM 4대 광고 자리 한눈에 비교하기</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">업종과 상관없이 원하시는 위치와 예산에 맞춰 자유롭게 선택하실 수 있습니다.</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-[#0F2942] border-y border-slate-200">
+              <th class="py-3 px-3.5 font-extrabold">광고 자리명</th>
+              <th class="py-3 px-3.5 font-extrabold">실제 노출 위치 및 화면</th>
+              <th class="py-3 px-3.5 font-extrabold">월 이용료 (30일)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr onclick="selectAdSlot('A')" class="cursor-pointer hover:bg-[#F0FDFA]/60 transition">
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0F2942]">SLOT A · 상단 메인 배너</td>
+              <td class="py-3.5 px-3.5 text-slate-600">PC · 모바일 첫 화면 최상단 대형 배너 (여러 업체가 순서대로 번갈아 노출)</td>
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0D9488]">RM 1,200 <span class="text-[11px] font-normal text-slate-500">(약 37.8만원)</span></td>
+            </tr>
+            <tr onclick="selectAdSlot('B')" class="cursor-pointer hover:bg-[#F0FDFA]/60 transition">
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0F2942]">SLOT B · 업종별 최상단 고정</td>
+              <td class="py-3.5 px-3.5 text-slate-600">PC · 모바일 16개 각 업종 목록 맨 윗줄 강조 카드 고정</td>
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0D9488]">RM 600 <span class="text-[11px] font-normal text-slate-500">(약 18.9만원)</span></td>
+            </tr>
+            <tr onclick="selectAdSlot('C')" class="cursor-pointer hover:bg-[#F0FDFA]/60 transition">
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0F2942]">SLOT C · 정착 가이드 하단 추천</td>
+              <td class="py-3.5 px-3.5 text-slate-600">PC · 모바일 [생활정보] 탭의 정착 가이드 상세 본문 맨 아래 추천 업체 카드</td>
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0D9488]">RM 450 <span class="text-[11px] font-normal text-slate-500">(약 14.2만원)</span></td>
+            </tr>
+            <tr onclick="selectAdSlot('D')" class="cursor-pointer hover:bg-[#F0FDFA]/60 transition">
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0F2942]">SLOT D · PC 사이드 날개 배너</td>
+              <td class="py-3.5 px-3.5 text-slate-600">PC 컴퓨터 화면 우측 고정 레일 (모바일에서는 하단 추천 카드로 자동 배치)</td>
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0D9488]">RM 350 <span class="text-[11px] font-normal text-slate-500">(약 11.0만원)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3줄 투명 운영 규칙 (공격적 단어 제거 및 순화) -->
+    <section aria-label="핵심 운영 규칙" class="bg-[#0F2942] text-white rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-extrabold text-[#99F6E4] flex items-center gap-2">
+        <i class="fa-solid fa-shield-check"></i>
+        <span>사장님께 약속드리는 3가지 투명 운영 규칙</span>
+      </h2>
+
+      <div class="space-y-3 text-sm sm:text-base">
+        <div class="bg-white/10 rounded-2xl p-4 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-[#0D9488] text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <div>
+            <strong class="text-[#99F6E4]">1개월(30일) 단위 투명 계약:</strong> 장기 약정 부담 없이 한 달씩 이용하실 수 있으며, 희망 업체가 많을 경우 모든 사장님께 공평한 홍보 기회가 돌아가도록 순환·교차 배정으로 운영합니다.
+          </div>
+        </div>
+
+        <div class="bg-white/10 rounded-2xl p-4 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-[#0D9488] text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div>
+            <strong class="text-[#99F6E4]">배너 이미지 무료 제작 지원:</strong> 디자인 파일이 없어도 매장 사진·명함만 주시면 스마트폰·PC 맞춤 배너를 무료로 제작해 드립니다.
+          </div>
+        </div>
+
+        <div class="bg-white/10 rounded-2xl p-4 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-[#0D9488] text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div>
+            <strong class="text-[#99F6E4]">간편 계좌이체 정산 &amp; 월말 결과 리포트:</strong> 말레이시아 DuitNow·현지 은행 또는 한국 계좌 이체로 정산하며, 매월 노출·클릭 문의 건수를 리포트로 보내드립니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 직통 듀얼 메신저 문의 & 메인 복귀 버튼 -->
+    <section class="bg-white rounded-3xl border-2 border-[#0F2942] p-5 sm:p-7 text-center space-y-4 shadow-sm">
+      <div class="space-y-1">
+        <p class="text-sm font-extrabold text-[#0D9488]">현재 선택 자리: <span id="adFooterSlotLabel" class="underline">SLOT A · 상단 메인 배너 (월 RM 1,200)</span></p>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2942]">지금 바로 편하신 메신저로 광고를 신청하세요</h2>
+        <p class="text-sm sm:text-base text-slate-600">상호명과 원하시는 자리만 알려주시면 담당자가 시안과 안내서를 바로 보내드립니다.</p>
+      </div>
+              <div class="bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 min-w-[175px]">
+                <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                  <span class="text-slate-600">준비 진행률</span>
+                  <span id="checklistProgressText" class="text-[#0D9488]">0%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div id="checklistProgressBar" class="h-full bg-[#0D9488] transition-all duration-300" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="checklistStageTabs" class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100"></div>
+            <div id="checklistItemsBox" class="space-y-2"></div>
+          </section>
+
+          <!-- 취업 목적 1인 정착 가이드 (생활정보 하단 추가) -->
+          <section id="soloJobSeekerSection" aria-label="취업 목적 1인 정착 가이드" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">SOLO JOB SEEKER</span>
+                  <span class="text-[11px] font-bold text-[#0D9488]">BPO · 글로벌 IT · 현지 취업 1인 정착</span>
+                </div>
+                <h2 class="text-base sm:text-lg font-extrabold text-[#0F2942]">취업 목적 1인 입국자를 위한 실전 정착 가이드</h2>
+                <p class="text-xs text-slate-600 mt-0.5">혼자 말레이시아로 취업 이주할 때 꼭 챙겨야 할 비자·숙소·급여계좌·생활비 핵심 정보입니다.</p>
+              </div>
+              <button type="button" onclick="navigateTo('portal', 'jobs')" class="shrink-0 px-3.5 py-2 rounded-xl bg-[#0F2942] hover:bg-[#1B3F63] text-white text-xs font-extrabold transition flex items-center gap-1.5 self-start sm:self-center">
+                <i class="fa-solid fa-briefcase text-[11px] text-[#99F6E4]"></i>
+                <span>구인구직 채용관 보기 →</span>
+              </button>
+            </div>
+
+            <!-- 1인 취업자 핵심 가이드 카드 3선 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3.5 space-y-1.5">
+                <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">비자·입국 서류</span>
+                <h3 class="text-sm font-extrabold text-[#0F2942] leading-snug">취업비자(EP) 진행 순서와 아포스티유 준비</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  합격 후 서류 제출 → 이민국 승인(ESD) → 입국 또는 비자 스티커 부착 순서로 진행됩니다. 졸업증명서·경력증명서 영문 공증과 범죄경력회보서 준비 여부를 리크루터와 먼저 확인하세요.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3.5 space-y-1.5">
+                <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">숙소·통근 동선</span>
+                <h3 class="text-sm font-extrabold text-[#0F2942] leading-snug">1인 거주 콘도·룸렌트와 LRT/MRT 역세권 선택</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  초기에는 회사 제공 호텔·단기 숙소에서 지내며 출퇴근 동선(KL Sentral, PJ, 아라 다만사라 등)을 파악한 뒤 콘도 스튜디오나 마스터룸·싱글룸을 계약하는 것이 안전합니다.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3.5 space-y-1.5">
+                <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">계좌·월 생활비</span>
+                <h3 class="text-sm font-extrabold text-[#0F2942] leading-snug">급여계좌 개설 시기와 1인 월 생활비 예산</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  여권에 취업비자 스티커가 부착된 뒤 회사 재직증명서와 임대계약서를 지참해 현지 은행 계좌를 개설합니다. 식비·그랩·통신비·숙소비를 합산해 첫 달 비상금을 넉넉히 준비하세요.
+                </p>
+              </div>
+            </div>
+
+            <!-- 1인 취업 입국자 체크리스트 -->
+            <div class="bg-[#F0FDFA]/50 border border-[#99F6E4] rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-[#0F2942] flex items-center gap-1.5">
+                  <i class="fa-solid fa-user-check text-[#0D9488]"></i>
+                  <span>1인 취업 입국자 필수 체크리스트</span>
+                </span>
+                <span class="text-[11px] font-bold text-[#0D9488]">체크하여 준비 상태 기록</span>
+              </div>
+
+              <div class="space-y-2 text-xs">
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200/80 cursor-pointer">
+                  <input type="checkbox" checked class="mt-0.5 w-4 h-4 rounded text-[#0D9488] focus:ring-[#0D9488]" />
+                  <span class="font-bold text-[#0F2942]">오퍼레터(Offer Letter)의 기본급·수당·비자 비용 부담 주체·수습기간 조건 확인</span>
+                </label>
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200/80 cursor-pointer">
+                  <input type="checkbox" class="mt-0.5 w-4 h-4 rounded text-[#0D9488] focus:ring-[#0D9488]" />
+                  <span class="font-bold text-[#0F2942]">입국 당일 공항 유심(SIM) 개통 및 Touch ’n Go(TNG) 앱·그랩(Grab) 계정 세팅</span>
+                </label>
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200/80 cursor-pointer">
+                  <input type="checkbox" class="mt-0.5 w-4 h-4 rounded text-[#0D9488] focus:ring-[#0D9488]" />
+                  <span class="font-bold text-[#0F2942]">첫 급여 입금 전까지 쓸 1~2개월분 생활비·보증금 여유 자금 및 해외결제 카드 준비</span>
+                </label>
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200/80 cursor-pointer">
+                  <input type="checkbox" class="mt-0.5 w-4 h-4 rounded text-[#0D9488] focus:ring-[#0D9488]" />
+                  <span class="font-bold text-[#0F2942]">비자 스티커 부착 후 현지 은행 계좌 개설 및 세금(LHDN)·연금(EPF) 안내 확인</span>
+                </label>
+              </div>
+            </div>
+          </section>
+        </div>
+
+      </main>
+
+      <!-- ================================================================= -->
+      <!-- [PC 전용 우측 고정 사이드 날개 배너 레일] SLOT D (월 RM 350 · 2구좌) -->
+      <!-- ================================================================= -->
+      <aside aria-label="PC 사이드 날개 배너 광고" class="hidden lg:flex flex-col gap-3.5 w-[240px] shrink-0 sticky top-20">
+        <div class="flex items-center justify-between px-1 text-[11px] font-extrabold text-slate-400">
+          <span>AD · PC 사이드 구좌</span>
+          <button type="button" onclick="navigateTo('advertise'); selectAdSlot('D', false);" class="text-[#0D9488] hover:underline">
+            입점안내 →
+          </button>
+        </div>
+
+        <!-- SLOT D 구좌 1: 법인설립 · 세무/비자 컨설팅 -->
+        <div onclick="openBusinessModal(5)" class="cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-[#0D9488] p-4 shadow-2xs hover:shadow-md transition group space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#0F2942] text-[#99F6E4]">SLOT D · 파트너</span>
+            <span class="text-[10px] font-extrabold text-[#0D9488]">✓ SSM 인증</span>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-[#0D9488] mb-0.5">비자 · 법인설립 전문</p>
+            <h3 class="text-sm font-extrabold text-[#0F2942] group-hover:text-[#0D9488] leading-snug transition">
+              KL 원스톱 비자·법인 컨설팅
+            </h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Sdn. Bhd. 법인 설립, EP 취업비자, MM2H 및 외식·학원 라이선스 정식 대행
+          </p>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-extrabold text-[#0F2942] group-hover:text-[#0D9488]">
+            <span>상세보기 · 카톡상담</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </div>
+        </div>
+
+        <!-- SLOT D 구좌 2: 국제학교 · 입학 컨설팅 -->
+        <div onclick="openBusinessModal(4)" class="cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-[#0D9488] p-4 shadow-2xs hover:shadow-md transition group space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#0F2942] text-[#99F6E4]">SLOT D · 파트너</span>
+            <span class="text-[10px] font-extrabold text-[#0D9488]">✓ SSM 인증</span>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-[#0D9488] mb-0.5">국제학교 · 유학 가디언</p>
+            <h3 class="text-sm font-extrabold text-[#0F2942] group-hover:text-[#0D9488] leading-snug transition">
+              브릿지 국제학교 입학·유학원
+            </h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            MKIS·GIS·ISP·BSKL 입학 시험 대비 및 학교 투어 통역 원스톱 케어
+          </p>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-extrabold text-[#0F2942] group-hover:text-[#0D9488]">
+            <span>상세보기 · 카톡상담</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </div>
+        </div>
+
+        <!-- PC 사이드 구좌 모집 안내 카드 -->
+        <div onclick="navigateTo('advertise'); selectAdSlot('D', false);" class="cursor-pointer rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] hover:bg-[#CCFBF1]/60 p-3.5 transition space-y-1.5">
+          <p class="text-xs font-extrabold text-[#0F2942]">PC 사이드 고정 배너 모집</p>
+          <p class="text-[11px] text-slate-600 leading-relaxed">월 RM 350 가성비 구좌 · 첫 입점 시 배너 무료 제작 지원</p>
+          <span class="inline-block w-full text-center py-1.5 rounded-xl bg-[#0D9488] text-white text-[11px] font-extrabold mt-1">
+            구좌 위치 미리보기 →
+          </span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: 업그레이드된 광고 안내 화면 (SLOT A · B · C · D 4개 구좌 완성) -->
+  <!-- ===================================================================== -->
+  <div id="advertiseView" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-5 sm:py-8 space-y-7 animate-fadeIn">
+
+    <!-- 최상단 빵부스러기 & 명확한 '← 메인으로 돌아가기' 바 -->
+    <div class="flex items-center justify-between gap-3 bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-2xs">
+      <button 
+        type="button" 
+        onclick="navigateTo('portal', 'directory')" 
+        class="px-3.5 py-2 rounded-xl bg-[#0F2942] hover:bg-[#1B3F63] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2 shadow-2xs"
+      >
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>메인으로 돌아가기</span>
+      </button>
+      <span class="text-xs sm:text-sm font-extrabold text-[#0D9488]">KIM 광고 · 입점 안내 (Media Kit)</span>
+    </div>
+
+    <!-- 히어로 소개 -->
+    <section class="space-y-2 text-center sm:text-left">
+      <span class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">
+        말레이시아 교민 사장님을 위한 가장 쉽고 투명한 온라인 홍보
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] leading-snug">
+        첫 입점 시 배너 무료 제작 지원 · 복잡한 절차 없이 바로 시작하세요
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600">
+        아래 실제 KIM 화면 미리보기에서 모바일과 PC 3단 화면 노출 위치를 직접 비교하고 원하시는 광고 구좌(SLOT A~D)를 선택해 보세요.
+      </p>
+    </section>
+
+    <!-- 업그레이드된 실제 메인화면 기반 광고 노출 위치 미리보기 -->
+    <section aria-label="실제 화면 광고 위치 미리보기" class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-5">
+      
+      <!-- 헤더 & 모바일 / PC 화면 전환 탭 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold text-[#0D9488] tracking-wider uppercase block mb-0.5">LIVE PLACEMENT PREVIEW</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2942]">실제 KIM 화면에서 내 광고가 보이는 위치</h2>
+        </div>
+
+        <div role="tablist" class="inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200 self-start sm:self-auto">
+          <button 
+            type="button" 
+            id="adDeviceBtn_mobile" 
+            onclick="setAdPreviewDevice('mobile')" 
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0F2942] text-white shadow-2xs transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-mobile-screen"></i>
+            <span>모바일 화면 (유입 80%+)</span>
+          </button>
+          <button 
+            type="button" 
+            id="adDeviceBtn_pc" 
+            onclick="setAdPreviewDevice('pc')" 
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0F2942] transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-desktop"></i>
+            <span>PC 와이드 3단 화면</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4개 광고 구좌 에디토리얼 필 선택기 (SLOT A · B · C · D) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <button type="button" id="adPill_A" onclick="selectAdSlot('A')" class="text-left p-3.5 rounded-2xl border-2 border-[#0D9488] bg-[#F0FDFA] shadow-2xs transition">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#0F2942] text-[#99F6E4]">SLOT A · MAIN</span>
+            <span class="text-xs sm:text-sm font-extrabold text-[#0D9488]">월 RM 1,200</span>
+          </div>
+          <p class="text-sm font-extrabold text-[#0F2942]">상단 메인 배너</p>
+        </button>
+
+        <button type="button" id="adPill_B" onclick="selectAdSlot('B')" class="text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0D9488] transition">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">SLOT B · TOP</span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-700">월 RM 600</span>
+          </div>
+          <p class="text-sm font-extrabold text-[#0F2942]">업종별 최상단 고정</p>
+        </button>
+
+        <button type="button" id="adPill_C" onclick="selectAdSlot('C')" class="text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0D9488] transition">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">SLOT C · GUIDE</span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-700">월 RM 450</span>
+          </div>
+          <p class="text-sm font-extrabold text-[#0F2942]">정착 가이드 하단 추천</p>
+        </button>
+
+        <button type="button" id="adPill_D" onclick="selectAdSlot('D')" class="text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0D9488] transition">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">SLOT D · PC SIDE</span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-700">월 RM 350</span>
+          </div>
+          <p class="text-sm font-extrabold text-[#0F2942]">PC 사이드 날개 배너</p>
+        </button>
+      </div>
+
+      <!-- 실제 KIM 메인화면 축소판 목업 + 동기화 상세 설명 카드 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- 좌측(7컬럼): 실제 koreaninmalaysia.com 모바일/PC 디바이스 프레임 -->
+        <div class="lg:col-span-7 rounded-2xl bg-slate-100 border border-slate-200 p-3 sm:p-4 flex justify-center">
+          <div id="adMockupContainer" class="w-full flex justify-center"></div>
+        </div>
+
+        <!-- 우측(5컬럼): 선택한 구좌 상세 설명 & 즉시 문의 카드 -->
+        <div id="adSlotDetailCard" class="lg:col-span-5 rounded-2xl bg-[#F0FDFA] border-2 border-[#0D9488] p-4 sm:p-5 space-y-3.5 animate-fadeIn"></div>
+
+      </div>
+    </section>
+
+    <!-- 4대 광고 구좌 한눈에 비교표 -->
+    <section aria-label="4대 광고 상품 한눈에 비교" class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-[#0F2942]">KIM 4대 광고 구좌 한눈에 비교하기</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">업종 특성과 예산에 맞춰 가장 효과적인 홍보 자리를 선택하세요.</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-[#0F2942] border-y border-slate-200">
+              <th class="py-3 px-3.5 font-extrabold">광고 구좌명</th>
+              <th class="py-3 px-3.5 font-extrabold">노출 위치 및 화면</th>
+              <th class="py-3 px-3.5 font-extrabold">월 이용료 (30일)</th>
+              <th class="py-3 px-3.5 font-extrabold">추천 업종</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr onclick="selectAdSlot('A')" class="cursor-pointer hover:bg-[#F0FDFA]/60 transition">
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0F2942]">SLOT A · 상단 메인 배너</td>
+              <td class="py-3.5 px-3.5 text-slate-600">PC · 모바일 첫 화면 최상단 대형 배너 (최대 3구좌 순환)</td>
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0D9488]">RM 1,200 <span class="text-[11px] font-normal text-slate-500">(약 37.8만원)</span></td>
+              <td class="py-3.5 px-3.5 text-slate-700">비자·법인, 국제학교·유학, 대형 마트, 병원</td>
+            </tr>
+            <tr onclick="selectAdSlot('B')" class="cursor-pointer hover:bg-[#F0FDFA]/60 transition">
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0F2942]">SLOT B · 업종별 최상단 고정</td>
+              <td class="py-3.5 px-3.5 text-slate-600">PC · 모바일 16개 각 업종 목록 맨 윗줄 2칸 고정</td>
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0D9488]">RM 600 <span class="text-[11px] font-normal text-slate-500">(약 18.9만원)</span></td>
+              <td class="py-3.5 px-3.5 text-slate-700">부동산·이사, 에어컨·홈케어, 한식당·반찬</td>
+            </tr>
+            <tr onclick="selectAdSlot('C')" class="cursor-pointer hover:bg-[#F0FDFA]/60 transition">
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0F2942]">SLOT C · 정착 가이드 하단 추천</td>
+              <td class="py-3.5 px-3.5 text-slate-600">PC · 모바일 생활정보 정착 가이드 본문 하단 추천 전문가란</td>
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0D9488]">RM 450 <span class="text-[11px] font-normal text-slate-500">(약 14.2만원)</span></td>
+              <td class="py-3.5 px-3.5 text-slate-700">인테리어·방충망, 한국TV·인터넷, 렌터카</td>
+            </tr>
+            <tr onclick="selectAdSlot('D')" class="cursor-pointer hover:bg-[#F0FDFA]/60 transition">
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0F2942]">SLOT D · PC 사이드 날개 배너</td>
+              <td class="py-3.5 px-3.5 text-slate-600">PC 데스크톱 화면 우측 스크롤 고정 레일 (PC 전용 2구좌)</td>
+              <td class="py-3.5 px-3.5 font-extrabold text-[#0D9488]">RM 350 <span class="text-[11px] font-normal text-slate-500">(약 11.0만원)</span></td>
+              <td class="py-3.5 px-3.5 text-slate-700">법인설립·회계, 골프·스포츠, B2B·전문직</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3줄 투명 운영 규칙 (알박기 방지 & 1개월 단위 원칙) -->
+    <section aria-label="핵심 운영 규칙" class="bg-[#0F2942] text-white rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-extrabold text-[#99F6E4] flex items-center gap-2">
+        <i class="fa-solid fa-shield-check"></i>
+        <span>사장님께 약속드리는 3가지 투명 운영 규칙</span>
+      </h2>
+
+      <div class="space-y-3 text-sm sm:text-base">
+        <div class="bg-white/10 rounded-2xl p-4 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-[#0D9488] text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <div>
+            <strong class="text-[#99F6E4]">1개월(30일) 선불 기본 계약:</strong> 부담 없이 한 달씩 이용하며, 대기 업체가 있을 경우 순환·교차 배정으로 특정 업체의 장기 독점(알박기)을 방지합니다.
+          </div>
+        </div>
+
+        <div class="bg-white/10 rounded-2xl p-4 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-[#0D9488] text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div>
+            <strong class="text-[#99F6E4]">배너 이미지 무료 제작 지원:</strong> 디자인 파일이 없어도 매장 사진·명함만 주시면 스마트폰·PC 맞춤 배너를 무료로 제작해 드립니다.
+          </div>
+        </div>
+
+        <div class="bg-white/10 rounded-2xl p-4 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-[#0D9488] text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div>
+            <strong class="text-[#99F6E4]">간편 계좌이체 정산 &amp; 월말 결과 리포트:</strong> 말레이시아 DuitNow·현지 은행 또는 한국 계좌 이체로 정산하며, 매월 노출·클릭 문의 건수를 리포트로 보내드립니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 직통 듀얼 메신저 문의 & 메인 복귀 버튼 -->
+    <section class="bg-white rounded-3xl border-2 border-[#0F2942] p-5 sm:p-7 text-center space-y-4 shadow-sm">
+      <div class="space-y-1">
+        <p class="text-sm font-extrabold text-[#0D9488]">현재 선택 구좌: <span id="adFooterSlotLabel" class="underline">SLOT A · 상단 메인 배너 (월 RM 1,200)</span></p>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F2942]">지금 바로 편하신 메신저로 광고를 신청하세요</h2>
+        <p class="text-sm sm:text-base text-slate-600">상호명과 원하시는 구좌만 알려주시면 담당자가 시안과 인보이스를 바로 안내해 드립니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a 
+          id="adFooterWhatsappBtn"
+          href="https://wa.me/60120000000" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="py-4 px-5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-base sm:text-lg shadow-sm transition flex items-center justify-center gap-2"
+        >
+          <i class="fa-brands fa-whatsapp text-2xl"></i>
+          <span>WhatsApp 빠른 광고 문의</span>
+        </a>
+
+        <button 
+          type="button" 
+          onclick="openAdKakaoModal()" 
+          class="py-4 px-5 rounded-2xl bg-[#FEE500] hover:bg-[#f5dc00] text-[#191919] font-extrabold text-base sm:text-lg shadow-sm transition flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-comment text-xl"></i>
+          <span>카카오톡 1:1 광고 문의</span>
+        </button>
+      </div>
+
+      <div class="pt-2">
+        <button 
+          type="button" 
+          onclick="navigateTo('portal', 'directory')" 
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F2942] text-sm font-extrabold transition"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>메인으로 돌아가기</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 모바일 하단 고정 4탭 내비게이션 바 -->
+  <!-- ===================================================================== -->
+  <nav aria-label="모바일 하단 메뉴" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1.5 py-1.5 grid grid-cols-4 gap-1 shadow-lg">
+    <button type="button" id="btmNav_directory" onclick="navigateTo('portal', 'directory')" class="flex flex-col items-center justify-center py-1 rounded-xl bg-slate-100 text-[#0F2942] font-extrabold text-[11px]">
+      <i class="fa-solid fa-building text-sm mb-0.5 text-[#0D9488]"></i>
+      <span>업체</span>
+    </button>
+    <button type="button" id="btmNav_jobs" onclick="navigateTo('portal', 'jobs')" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 font-bold text-[11px]">
+      <i class="fa-solid fa-briefcase text-sm mb-0.5"></i>
+      <span>구인구직</span>
+    </button>
+    <button type="button" id="btmNav_living" onclick="navigateTo('portal', 'living')" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 font-bold text-[11px]">
+      <i class="fa-solid fa-book-open text-sm mb-0.5"></i>
+      <span>생활정보</span>
+    </button>
+    <button type="button" id="btmNav_advertise" onclick="navigateTo('advertise')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[#0D9488] font-extrabold text-[11px]">
+      <i class="fa-solid fa-bullhorn text-sm mb-0.5"></i>
+      <span>광고안내</span>
+    </button>
+  </nav>
+
+  <!-- 심플 푸터 -->
+  <footer class="bg-white border-t border-slate-200 text-slate-500 text-xs">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-[#0F2942]">KIM (Korean in Malaysia)</span>
+        <span>·</span>
+        <span>koreaninmalaysia.com</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button type="button" onclick="navigateTo('portal', 'directory')" class="hover:text-[#0F2942]">업체 디렉토리</button>
+        <button type="button" onclick="navigateTo('portal', 'jobs')" class="hover:text-[#0F2942]">구인구직</button>
+        <button type="button" onclick="navigateTo('portal', 'living')" class="hover:text-[#0F2942]">생활정보</button>
+        <button type="button" onclick="navigateTo('advertise')" class="text-[#0D9488] font-bold hover:underline">광고 · 입점 안내</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 모달 A: 업체 상세 정보 모달 -->
+  <!-- ===================================================================== -->
+  <div id="businessDetailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
+      <div id="businessDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 모달 B: 정착 가이드 상세 리딩 + 하단 추천 전문가(SLOT C) 모달 -->
+  <!-- ===================================================================== -->
+  <div id="guideReaderModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
+      <div id="guideReaderContent"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 모달 C: 카카오톡 1:1 광고 문의 모달 -->
+  <!-- ===================================================================== -->
+  <div id="adKakaoModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 animate-fadeIn">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-[#FEE500] text-[#191919] flex items-center justify-center font-extrabold">
+            <i class="fa-solid fa-comment"></i>
+          </span>
+          <h3 class="text-lg font-extrabold text-[#0F2942]">카카오톡 1:1 광고 문의</h3>
+        </div>
+        <button type="button" onclick="closeModal('adKakaoModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+        <p class="text-xs font-bold text-slate-500">KIM 광고담당 카카오톡 ID</p>
+        <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-slate-300">
+          <span class="text-base font-extrabold text-[#0F2942]">@kim_malaysia</span>
+          <button type="button" onclick="copyText('@kim_malaysia', '카카오톡 ID (@kim_malaysia)가 복사되었습니다.')" class="px-3 py-1.5 rounded-lg bg-[#0F2942] text-white text-xs font-extrabold">
+            ID 복사
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-xs font-bold text-[#0F2942]">아래 문의 문구를 복사해 카톡으로 보내주세요:</p>
+        <div id="adKakaoMsgBox" class="bg-[#F0FDFA] border border-[#99F6E4] rounded-2xl p-3.5 text-sm text-slate-800 whitespace-pre-line font-medium"></div>
+      </div>
+
+      <button type="button" id="copyAdKakaoBtn" class="w-full py-3.5 rounded-2xl bg-[#FEE500] hover:bg-[#f5dc00] text-[#191919] font-extrabold text-sm sm:text-base shadow-xs transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-copy"></i>
+        <span>문의 문구 전체 복사하기</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 우측 하단 알림 토스트 -->
+  <div id="toastBox" class="hidden fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 bg-[#0F2942] text-white px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 animate-fadeIn">
+    <i class="fa-solid fa-circle-check text-[#14B8A6]"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JavaScript 데이터 & 뷰 전환 엔진 -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. 16대 업종 카테고리 (상단 4개는 생활 필수 핵심 직군)
+    const CATEGORIES_16 = [
+      '부동산·공인중개',
+      '해외·귀국이사',
+      '에어컨·홈케어',
+      '국제학교·유학',
+      '비자·MM2H·법인',
+      '한식당·반찬배달',
+      '세무·회계·법률',
+      '차량렌트·공항픽업',
+      '인테리어·방충망',
+      '미용·에스테틱',
+      '병원·약국·건강검진',
+      '골프·스포츠 레슨',
+      '인터넷·한국TV',
+      '통번역·과외',
+      '여행·투어',
+      '반려동물·기타'
+    ];
+
+    const ANCHOR_CATEGORIES = new Set([
+      '부동산·공인중개',
+      '해외·귀국이사',
+      '에어컨·홈케어',
+      '국제학교·유학'
+    ]);
+
+    // 2. 메인 히어로 배너 슬라이드 (SLOT A)
+    const HERO_SLIDES = [
+      {
+        badge: 'SLOT A · 정식 사업자 인증 파트너',
+        title: '몽키아라 · PJ 주재원 콘도 렌탈 & 비자 원스톱 정착 지원',
+        desc: '계약서 법률 검토부터 퇴실 보증금 반환, 국제학교 학군 상담까지 정식 등록 법인이 함께합니다.',
+        ctaText: '추천 부동산 상세보기',
+        onClick: () => openBusinessModal(1)
+      },
+      {
+        badge: '초기 입점 파트너 모집 · 첫 입점 배너 무료 제작',
+        title: '말레이시아 교민 사장님을 위한 가장 눈에 띄는 홍보 명당',
+        desc: '1개월(30일) 단위 투명 계약 · 모바일과 PC 최상단 동시 노출로 카카오톡·WhatsApp 직통 문의를 연결하세요.',
+        ctaText: '광고 위치 & 단가 미리보기 →',
+        onClick: () => navigateTo('advertise')
+      },
+      {
+        badge: 'KIM 생활정보 · 주재원 가족 정착 가이드',
+        title: '국제학교 입학 타임라인부터 콘도 2+1 보증금 계약 체크리스트',
+        desc: '입국 시기별 필수 준비 항목과 현지 정착 핵심 가이드를 무료로 확인하세요.',
+        ctaText: '생활정보 가이드 보기',
+        onClick: () => navigateTo('portal', 'living')
+      }
+    ];
+
+    // 3. 정식 사업자 조회 샘플 DB
+    const SSM_DB = {
+      '202401012345': {
+        valid: true,
+        company: 'HANSOL REALTY MALAYSIA SDN. BHD.',
+        regNo: '202401012345 (1549012-K)',
+        area: 'Mont Kiara, Kuala Lumpur',
+        note: 'KIM 서류 검증 완료 정식 사업자입니다.'
+      },
+      '202201019283': {
+        valid: true,
+        company: 'COOL KOREA HOMECARE SDN. BHD.',
+        regNo: '202201019283 (1464980-M)',
+        area: 'Ara Damansara, Petaling Jaya',
+        note: 'KIM 서류 검증 완료 정식 사업자입니다.'
+      },
+      '011-9999-0000': {
+        valid: false,
+        title: '주의 연락처 (피해 제보 4건 접수)',
+        note: '개인 간 링깃(MYR) 소액 환전 선입금 유도 후 연락 두절 신고 이력이 있습니다.'
+      }
+    };
+
+    // 4. 한인 업체 디렉토리 데이터
+    const BUSINESSES = [
+      {
+        id: 1,
+        name: '한솔 공인중개사 (Hansol Realty)',
+        category: '부동산·공인중개',
+        region: 'Mont Kiara (몽키아라)',
+        isSponsor: true,
+        ssmVerified: true,
+        ssmNo: '202401012345',
+        summary: '몽키아라·데사파크시티 콘도 렌탈·매매 전문, 국제학교 통학 동선 상담 및 퇴실 보증금 케어',
+        details: '주재원 가족 및 MM2H 정착민을 위한 콘도 임대차 계약(Tenancy Agreement) 법률 검토, 입주 전 하자 점검, 귀임 시 보증금 정산까지 한국인 공인중개사가 전담합니다.',
+        address: '163 Retail Park, Mont Kiara, 50480 Kuala Lumpur',
+        kakao: '@hansol_mk',
+        whatsapp: '60123489910'
+      },
+      {
+        id: 2,
+        name: '쿨코리아 에어컨·홈케어',
+        category: '에어컨·홈케어',
+        region: 'Ara Damansara · PJ',
+        isSponsor: true,
+        ssmVerified: true,
+        ssmNo: '202201019283',
+        summary: '한국인 엔지니어 직접 방문 · 에어컨 분해 케미컬 세척, 냉매 가스충전, 누수 수리 및 방충망 시공',
+        details: '쿠알라룸푸르·몽키아라·페탈링자야·수방자야 전 지역 당일 출장 가능. 벽걸이·천장형 에어컨 완전 분해 세척 및 고층 콘도 어린이 추락 방지 안전창(Invisible Grille) 정식 시공.',
+        address: 'Ara Damansara, 47301 Petaling Jaya, Selangor',
+        kakao: '@coolkorea_my',
+        whatsapp: '60123456789'
+      },
+      {
+        id: 3,
+        name: '대한 해외이사 · 귀국물류',
+        category: '해외·귀국이사',
+        region: 'Petaling Jaya (PJ)',
+        isSponsor: false,
+        ssmVerified: true,
+        ssmNo: '201901041209',
+        summary: '한국 ↔ 말레이시아 도어투도어 해외이사, 주재원 귀국이사, 소량 귀국택배 및 콘도 로컬 이사',
+        details: '통관 서류 대행부터 한국 자택 안방 배치까지 원스톱 안전 운송 서비스를 제공합니다.',
+        address: 'Glenmarie, Petaling Jaya / Shah Alam',
+        kakao: '@daehan_moving',
+        whatsapp: '60122096650'
+      },
+      {
+        id: 4,
+        name: '브릿지 국제학교 입학·유학원',
+        category: '국제학교·유학',
+        region: 'Desa ParkCity · MK',
+        isSponsor: false,
+        ssmVerified: true,
+        ssmNo: '202101009844',
+        summary: 'MKIS·GIS·ISP·BSKL 주요 국제학교 입학 시험 대비, 학교 투어 통역 및 한달살기 스쿨링',
+        details: '자녀 영어 레벨 및 성향에 맞춘 커리큘럼(미국식·영국식·IB) 비교 상담 및 입학 서류 번역 공증 지원.',
+        address: 'Desa ParkCity, 52200 Kuala Lumpur',
+        kakao: '@bridge_edu_my',
+        whatsapp: '60129083319'
+      },
+      {
+        id: 5,
+        name: 'KL 원스톱 비자·법인 컨설팅',
+        category: '비자·MM2H·법인',
+        region: 'KLCC · PJ',
+        isSponsor: false,
+        ssmVerified: true,
+        ssmNo: '202001024711',
+        summary: 'EP 취업비자, 가족동반비자(DP), MM2H 신청 및 말레이시아 Sdn. Bhd. 법인 설립 정식 대행',
+        details: '이민국(ESD) 정식 절차 준수, 법인 계좌 개설 및 영업 라이선스 취득까지 투명하게 안내합니다.',
+        address: 'Damansara Uptown, Petaling Jaya',
+        kakao: '@klonestop_biz',
+        whatsapp: '60176028831'
+      },
+      {
+        id: 6,
+        name: '엄마손 서울반찬 & 한식당',
+        category: '한식당·반찬배달',
+        region: 'Mont Kiara (몽키아라)',
+        isSponsor: false,
+        ssmVerified: true,
+        ssmNo: '202201033901',
+        summary: '매일 새벽 조리하는 집반찬, 수제 양념육, 김치 및 몽키아라·데사파크시티·PJ 정기 배송',
+        details: '아이들 반찬부터 국·찌개류까지 신선한 재료로 조리하여 주 2회 정기 배송해 드립니다.',
+        address: 'Solaris Mont Kiara, Kuala Lumpur',
+        kakao: '@seoulbanchan_kl',
+        whatsapp: '60164127705'
+      },
+      {
+        id: 7,
+        name: '하나 세무·회계 법인 코리안데스크',
+        category: '세무·회계·법률',
+        region: 'KLCC',
+        isSponsor: false,
+        ssmVerified: true,
+        ssmNo: '201801029910',
+        summary: '말레이시아 법인 기장·외부감사, LHDN 개인소득세 신고(182일 거주자 환급) 및 계약서 법률 자문',
+        details: '한국인 공인회계사가 한국 본사 보고 양식에 맞춘 월간 결산 및 세무 리스크를 관리해 드립니다.',
+        address: 'Jalan Ampang, KLCC, Kuala Lumpur',
+        kakao: '@hana_tax_kl',
+        whatsapp: '60127789021'
+      },
+      {
+        id: 8,
+        name: 'KLIA 공항픽업 & 한인 렌터카',
+        category: '차량렌트·공항픽업',
+        region: 'Mont Kiara · KL',
+        isSponsor: false,
+        ssmVerified: false,
+        ssmNo: '',
+        summary: '쿠알라룸푸르 국제공항(KLIA 1·2) 새벽·심야 한인 기사 픽업, 카시트 구비 및 장기 렌트',
+        details: '스타렉스·알파드 대형 밴 보유로 해외이사 입국 가족의 대량 수하물도 안전하게 모십니다.',
+        address: 'Mont Kiara / KLIA Airport',
+        kakao: '@klia_pickup_kr',
+        whatsapp: '601162301190'
+      },
+      {
+        id: 9,
+        name: '프로박 트로피카나 골프 레슨',
+        category: '골프·스포츠 레슨',
+        region: 'Petaling Jaya (PJ)',
+        isSponsor: false,
+        ssmVerified: false,
+        ssmNo: '',
+        summary: 'KPGA 정회원 직강 · 트랙맨 스윙 교정, 주니어 골프 육성 및 주말 18홀 필드 동반 라운딩',
+        details: '트로피카나 골프 리조트 연습장에서 1:1 맞춤형 레슨을 진행합니다.',
+        address: 'Tropicana Golf & Country Resort, PJ',
+        kakao: '@propark_golf',
+        whatsapp: '601151028874'
+      }
+    ];
+
+    // 5. 구인구직 채용관 데이터
+    const JOBS = [
+      {
+        id: 201,
+        isTop: true,
+        title: '[EP비자·항공권 지원] 글로벌 IT 플랫폼 한국어 디지털 광고 컨설턴트',
+        company: 'TDCX Malaysia (인하우스 채용팀)',
+        region: 'KL Sentral',
+        salary: 'RM 8,500 ~ RM 11,500 + 인센티브',
+        epSupport: true,
+        tags: ['EP 취업비자 풀스폰', '입국 항공권·호텔 2주', '영어 B1 이상'],
+        kakao: '@tdcx_kr_hr',
+        whatsapp: '60128841920'
+      },
+      {
+        id: 202,
+        isTop: true,
+        title: '[하이브리드 재택] 글로벌 SaaS 한국 시장 고객지원(CS) 스페셜리스트',
+        company: 'Teleperformance Malaysia',
+        region: 'Ara Damansara (PJ)',
+        salary: 'RM 7,800 ~ RM 9,200 + 언어수당',
+        epSupport: true,
+        tags: ['EP 비자 스폰', '주 2~3회 재택', '이주지원금 RM 3,000'],
+        kakao: '@tp_malaysia_hr',
+        whatsapp: '60175529034'
+      },
+      {
+        id: 203,
+        isTop: false,
+        title: '[몽키아라] 한인 프리미엄 레스토랑 매장 매니저 및 홀 관리직',
+        company: '한강 F&B Group Malaysia',
+        region: 'Mont Kiara',
+        salary: 'RM 6,500 ~ RM 8,500',
+        epSupport: true,
+        tags: ['숙소·식사 제공', '배우자비자(DP) 환영', '매출 인센티브'],
+        kakao: '@hangang_fnb',
+        whatsapp: '60123904418'
+      },
+      {
+        id: 204,
+        isTop: false,
+        title: '[PJ·수방] 국제학교 학생 대상 IGCSE · IB 수학/과학 강사',
+        company: '프라임 에듀 아카데미',
+        region: 'Petaling Jaya (PJ)',
+        salary: 'RM 7,500 ~ RM 10,500',
+        epSupport: false,
+        tags: ['오후 2시 출근', '영어강의 가능자 우대', '방학특강 보너스'],
+        kakao: '@prime_edu_pj',
+        whatsapp: '60126715509'
+      }
+    ];
+
+    // 6. 생활정보 체크리스트 & 6대 정착 가이드 데이터
+    const CHECKLIST_DATA = {
+      before3m: {
+        label: '입국 2~3개월 전',
+        items: [
+          { id: 'chk1', text: '국제학교 입학 지원서 제출 및 입학 테스트 일정 확정', cat: '국제학교·유학' },
+          { id: 'chk2', text: '취업비자(EP)·가족동반비자(DP)·MM2H 영문 아포스티유 서류 준비', cat: '비자·MM2H·법인' },
+          { id: 'chk3', text: '한국 ↔ 말레이시아 해외이사 견적 비교 및 컨테이너 선적일 예약', cat: '해외·귀국이사' },
+          { id: 'chk4', text: '몽키아라·데사파크시티·PJ 학군 및 통근 기준 콘도 후보 조사', cat: '부동산·공인중개' }
+        ]
+      },
+      before1m: {
+        label: '입국 1개월 전',
+        items: [
+          { id: 'chk5', text: '입국 초기 1~2주 단기 레지던스 예약 (콘도 계약 및 청소 기간 확보)', cat: '부동산·공인중개' },
+          { id: 'chk6', text: '한국 영문 운전면허증 발급 및 국제운전면허증 준비', cat: '차량렌트·공항픽업' },
+          { id: 'chk7', text: '콘도 2+1 보증금(월세 3.5개월치) 송금용 외화송금 한도 확인', cat: '세무·회계·법률' }
+        ]
+      },
+      after1w: {
+        label: '입국 직후 1주일',
+        items: [
+          { id: 'chk8', text: '현지 유심 개통 및 Touch ’n Go(TNG) QR 결제 앱 인증', cat: '인터넷·한국TV' },
+          { id: 'chk9', text: '입주 전 에어컨 분해 케미컬 세척 및 어린이 안전창·방충망 설치', cat: '에어컨·홈케어' },
+          { id: 'chk10', text: '한인 반찬·식자재 정기 배송 권역 등록 및 광랜 인터넷 개통', cat: '한식당·반찬배달' }
+        ]
+      }
+    };
+
+    const GUIDES_6 = [
+      {
+        id: 1,
+        tag: '국제학교·유학',
+        title: '몽키아라·데사파크시티·PJ 주요 국제학교 학비 및 입학 타임라인 완벽 정리',
+        summary: 'MKIS, GIS, ISP, BSKL 등 한국 학부모 선호 학교의 커리큘럼(미국식·영국식·IB) 비교와 초기 등록금·보증금 예산표입니다.',
+        body: '말레이시아 국제학교는 대부분 9월 학기제(미국식·영국식)로 운영됩니다. 부임 시기에 맞춰 영어 비원어민(EAL) 정원 여부를 최소 3~4개월 전에 확인하시고, 연간 수업료 외에 첫 해 등록금(RM 10,000~25,000)과 보증금 예산을 별도로 준비하시는 것이 안전합니다.',
+        matchedCat: '국제학교·유학'
+      },
+      {
+        id: 2,
+        tag: '부동산·콘도 계약',
+        title: '말레이시아 콘도 렌트 계약 필수 체크: 2+1 보증금 구조와 독소조항 피하기',
+        summary: '보증금 2개월 + 선불 월세 1개월 + 공과금 보증금 0.5개월 구조와 주재원 중도해지(Diplomatic Clause) 특약 작성법입니다.',
+        body: '임대차 계약 시 집주인 실소유주 여부를 반드시 확인하고, 계약서 내 "RM 250 초과 수리비 집주인 부담" 조항과 주재원 귀임 시 위약금 없이 해지 가능한 Diplomatic Clause 특약을 반드시 포함하세요.',
+        matchedCat: '부동산·공인중개'
+      },
+      {
+        id: 3,
+        tag: '비자·행정',
+        title: '취업비자(EP Category I·II) · 가족동반비자(DP) · MM2H 서류 및 절차 가이드',
+        summary: '급여 기준별 EP 비자 등급과 가족 초청 권한, 한국 외교부 아포스티유 공증 서류 목록을 정리했습니다.',
+        body: 'EP Category I(월 RM 10,000 이상) 및 Category II(RM 5,000 이상)는 배우자와 만 18세 미만 자녀의 가족동반비자(DP) 신청이 가능합니다. 반드시 SSM 정식 등록 법인을 통해 이민국 공식 영수증을 확인하며 진행하세요.',
+        matchedCat: '비자·MM2H·법인'
+      },
+      {
+        id: 4,
+        tag: '입주 홈케어',
+        title: '입주 첫 주 필수 점검: 에어컨 케미컬 세척 및 방충망·안전창 평균 시세표',
+        summary: '열대 기후 필수 관리 항목인 에어컨 분해 세척 시세(RM 150~220)와 고층 콘도 어린이 안전창 시공 팁을 안내합니다.',
+        body: '해외이사 화물이 들어오기 전 빈집 상태에서 에어컨 분해 케미컬 세척과 배수 점검을 마치는 것이 가장 효율적입니다. 콘도 관리사무소에 이사 반입 승인서(Move-in Permit)를 최소 3일 전 신청하세요.',
+        matchedCat: '에어컨·홈케어'
+      },
+      {
+        id: 5,
+        tag: '1인·직장인 정착',
+        title: '쿠알라룸푸르·PJ 1인 가구 월 생활비 분석 및 초기 급여계좌 개설 방법',
+        summary: '역세권 스튜디오 월세(RM 1,800~2,800), 식비·교통비 현실 예산표와 Maybank·CIMB 계좌 개설 지참 서류 안내입니다.',
+        body: '여권에 EP 비자 스티커가 부착된 뒤 회사 재직증명서(Company Reference Letter)와 임대차 계약서를 지참하면 당일 현지 은행 계좌 개설이 가능합니다.',
+        matchedCat: '세무·회계·법률'
+      },
+      {
+        id: 6,
+        tag: '세무·안전송금',
+        title: '말레이시아 거주자(182일 기준) 소득세 환급 및 한국-말레이시아 안전 송금 수칙',
+        summary: '입국 첫 해 비거주자 30% 원천징수 환급 조건과 개인 간 환전 사기를 예방하는 공식 외화송금 방법입니다.',
+        body: '역년 기준 182일 이상 체류 시 다음 해 LHDN 개인소득세 신고(4월 30일 마감)를 통해 초과 원천징수 세액을 환급받을 수 있습니다.',
+        matchedCat: '세무·회계·법률'
+      }
+    ];
+
+    // 7. 광고 자리 상세 메타데이터 (SLOT A · B · C · D — 쉬운 용어·추천업종 제거·실제 위치 일치)
+    const AD_SLOTS_INFO = {
+      A: {
+        id: 'A',
+        code: 'SLOT A · 첫 화면 상단',
+        title: '상단 메인 배너',
+        fullLabel: 'SLOT A · 상단 메인 배너 (월 RM 1,200)',
+        price: '월 RM 1,200 (30일 기준 · 약 37.8만원)',
+        analogy: '“교민들이 매일 펼쳐보는 한인 신문 1면 최상단 컬러 박스 광고”',
+        effect: '모바일과 PC 모든 방문자에게 사이트 첫 화면 최상단 대형 배너로 노출됩니다. 여러 광고주가 공정하게 순서대로 번갈아 노출되어 높은 인지도와 문의 전환을 이끌어냅니다.',
+        mobileNote: '모바일과 PC 첫 화면 맨 위에서 동일하게 가장 먼저 보입니다.'
+      },
+      B: {
+        id: 'B',
+        code: 'SLOT B · 업종 목록 상단',
+        title: '업종별 최상단 고정',
+        fullLabel: 'SLOT B · 업종별 최상단 고정 (월 RM 600)',
+        price: '월 RM 600 (30일 기준 · 약 18.9만원)',
+        analogy: '“고객이 원하는 업종을 눌러 들어왔을 때 가장 먼저 마주하는 대표 간판”',
+        effect: '16개 세부 업종 목록 맨 윗줄에 에메랄드 강조 테두리 카드로 고정 노출됩니다. 당장 서비스를 이용하려는 고객의 카톡·WhatsApp 문의를 직접 연결합니다.',
+        mobileNote: '모바일과 PC 모두 업종 리스트 최상단에 강조 카드로 고정됩니다.'
+      },
+      C: {
+        id: 'C',
+        code: 'SLOT C · 생활정보 가이드 하단',
+        title: '정착 가이드 하단 추천',
+        fullLabel: 'SLOT C · 정착 가이드 하단 추천 (월 RM 450)',
+        price: '월 RM 450 (30일 기준 · 약 14.2만원)',
+        analogy: '“정착 안내 글을 끝까지 읽은 독자에게 바로 이어지는 추천 전문가 명함란”',
+        effect: '상단 [생활정보] 탭에서 콘도 계약·국제학교·비자 정착 가이드를 클릭해 읽을 때, 본문 글 바로 아래 [추천 전문가 카드]로 노출되어 신뢰 기반 문의가 발생합니다.',
+        mobileNote: '모바일과 PC 모두 [생활정보] 가이드 상세 본문 하단에 동일하게 노출됩니다.'
+      },
+      D: {
+        id: 'D',
+        code: 'SLOT D · PC 우측 사이드',
+        title: 'PC 사이드 날개 배너',
+        fullLabel: 'SLOT D · PC 사이드 날개 배너 (월 RM 350)',
+        price: '월 RM 350 (30일 기준 · 약 11.0만원)',
+        analogy: '“PC 화면 우측에 항상 따라다니며 눈에 띄는 고정 안내 배너”',
+        effect: 'PC 컴퓨터 화면에서는 우측 여백에 스크롤을 내려도 계속 고정 노출됩니다. 좌우 여백이 없는 모바일 스마트폰 화면에서는 화면이 좁아지지 않도록 리스트 하단 추천 카드로 깔끔하게 자동 전환되어 노출됩니다.',
+        mobileNote: 'PC에서는 우측 고정 날개 배너로, 모바일에서는 리스트 하단 추천 카드로 자동 전환됩니다.'
+      }
+    };
+
+    // 전역 상태
+    const state = {
+      view: 'portal',         // 'portal' | 'advertise'
+      portalTab: 'directory', // 'directory' | 'jobs' | 'living'
+      heroIndex: 0,
+      selectedCat: '전체',
+      jobEpOnly: false,
+      checklistStage: 'before3m',
+      checkedIds: { chk1: true, chk5: true, chk8: true },
+      adDevice: 'pc',         // PC 3단 및 모바일 전환 미리보기
+      adSlot: 'A'             // 'A' | 'B' | 'C' | 'D'
+    };
+
+    // =====================================================================
+    // 초기화 및 뷰 라우팅 (메인 포털 <-> 광고 안내)
+    // =====================================================================
+    function syncDesktopSidebars() {
+      const leftRail = document.getElementById('leftSidebarRail');
+      const rightRail = document.getElementById('rightSidebarRail');
+      const mainEl = document.querySelector('#mainPortalView main');
+      if (!leftRail || !rightRail || !mainEl) return;
+
+      if (window.innerWidth < 1024 || state.view !== 'portal') {
+        leftRail.style.transform = '';
+        rightRail.style.transform = '';
+        return;
+      }
+
+      const headerOffset = 84;
+      const parentRect = leftRail.parentElement.getBoundingClientRect();
+      const maxOffset = Math.max(0, mainEl.offsetHeight - leftRail.offsetHeight);
+      const rawOffset = headerOffset - parentRect.top;
+      const clampedOffset = Math.max(0, Math.min(rawOffset, maxOffset));
+
+      leftRail.style.transform = `translateY(${clampedOffset}px)`;
+      rightRail.style.transform = `translateY(${clampedOffset}px)`;
+    }
+
+    window.addEventListener('scroll', syncDesktopSidebars, { passive: true });
+    window.addEventListener('resize', syncDesktopSidebars);
+
+    window.onload = function() {
+      renderHeroBanner();
+      renderCategoryGrid16();
+      renderDirectoryList();
+      renderSettlementChecklist();
+
+      renderAdPreviewDevice();
+      selectAdSlot('A', false);
+      syncDesktopSidebars();
+
+      setInterval(() => {
+        if (state.view === 'portal' && state.portalTab === 'directory') {
+          nextHero();
+        }
+      }, 6500);
+    };
+
+    // [생활정보] 입국 시기별 정착 체크리스트 렌더링 및 상호작용
+    function setChecklistStage(stageKey) {
+      state.checklistStage = stageKey;
+      renderSettlementChecklist();
+    }
+
+    function toggleChecklistItem(itemId) {
+      state.checkedIds[itemId] = !state.checkedIds[itemId];
+      renderSettlementChecklist();
+    }
+
+    function renderSettlementChecklist() {
+      const tabsEl = document.getElementById('checklistStageTabs');
+      const boxEl = document.getElementById('checklistItemsBox');
+      const textEl = document.getElementById('checklistProgressText');
+      const barEl = document.getElementById('checklistProgressBar');
+      if (!tabsEl || !boxEl) return;
+
+      const stageKeys = ['before3m', 'before1m', 'after1w'];
+      tabsEl.innerHTML = stageKeys.map(key => {
+        const active = state.checklistStage === key;
+        return `
+          <button type="button" onclick="setChecklistStage('${key}')" class="py-2 px-2 rounded-lg text-xs font-extrabold transition ${
+            active
+              ? 'bg-[#0F2942] text-white shadow-2xs'
+              : 'text-slate-600 hover:text-[#0F2942]'
+          }">
+            ${CHECKLIST_DATA[key].label}
+          </button>
+        `;
+      }).join('');
+
+      const items = CHECKLIST_DATA[state.checklistStage]?.items || [];
+      const doneCount = items.filter(it => state.checkedIds[it.id]).length;
+      const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+
+      if (textEl) textEl.textContent = `${pct}% (${doneCount}/${items.length})`;
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      boxEl.innerHTML = items.map(item => {
+        const checked = !!state.checkedIds[item.id];
+        return `
+          <div class="p-3 rounded-xl border transition flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+            checked ? 'bg-[#F0FDFA]/70 border-[#99F6E4]' : 'bg-slate-50/70 border-slate-200/80'
+          }">
+            <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+              <input
+                type="checkbox"
+                ${checked ? 'checked' : ''}
+                onchange="toggleChecklistItem('${item.id}')"
+                class="mt-0.5 w-4 h-4 rounded text-[#0D9488] focus:ring-[#0D9488] shrink-0 cursor-pointer"
+              />
+              <span class="text-xs sm:text-sm font-bold leading-snug ${checked ? 'line-through text-slate-400' : 'text-[#0F2942]'}">
+                ${item.text}
+              </span>
+            </label>
+            <button
+              type="button"
+              onclick="navigateTo('portal', 'directory'); selectBizCategory('${item.cat}');"
+              class="shrink-0 self-end sm:self-center px-2.5 py-1 rounded-lg bg-white hover:bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4] text-[11px] font-extrabold transition"
+            >
+              ${item.cat} 업체 →
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function navigateTo(viewName, subTab = null) {
+      state.view = viewName;
+      if (subTab) {
+        state.portalTab = subTab;
+      }
+
+      const portalEl = document.getElementById('mainPortalView');
+      const adEl = document.getElementById('advertiseView');
+      const headerAdBtn = document.getElementById('headerAdGuideBtn');
+
+      if (viewName === 'portal') {
+        portalEl.classList.remove('hidden');
+        adEl.classList.add('hidden');
+
+        // 우측 상단 버튼을 '광고 · 입점 안내'로 설정
+        headerAdBtn.className = 'px-3.5 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs sm:text-sm font-extrabold shadow-2xs transition flex items-center gap-1.5';
+        headerAdBtn.onclick = () => navigateTo('advertise');
+        headerAdBtn.innerHTML = `<i class="fa-solid fa-bullhorn text-xs"></i><span>광고 · 입점 안내</span>`;
+
+        // 3단 서브탭 전환
+        ['directory', 'jobs', 'living'].forEach(tab => {
+          const subEl = document.getElementById(`subView_${tab}`);
+          const topBtn = document.getElementById(`navTab_${tab}`);
+          const btmBtn = document.getElementById(`btmNav_${tab}`);
+          const active = state.portalTab === tab;
+
+          subEl.classList.toggle('hidden', !active);
+          if (topBtn) {
+            topBtn.className = active
+              ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0F2942] text-white shadow-2xs transition flex items-center justify-center gap-1.5'
+              : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0F2942] transition flex items-center justify-center gap-1.5';
+          }
+          if (btmBtn) {
+            btmBtn.className = active
+              ? 'flex flex-col items-center justify-center py-1 rounded-xl bg-slate-100 text-[#0F2942] font-extrabold text-[11px]'
+              : 'flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 font-bold text-[11px]';
+          }
+        });
+        document.getElementById('btmNav_advertise').className = 'flex flex-col items-center justify-center py-1 rounded-xl text-[#0D9488] font-extrabold text-[11px]';
+      } else {
+        portalEl.classList.add('hidden');
+        adEl.classList.remove('hidden');
+
+        // 우측 상단 버튼을 '← 메인으로 돌아가기'로 전환
+        headerAdBtn.className = 'px-3.5 py-2 rounded-xl bg-[#0F2942] hover:bg-[#1B3F63] text-white text-xs sm:text-sm font-extrabold shadow-2xs transition flex items-center gap-1.5';
+        headerAdBtn.onclick = () => navigateTo('portal', 'directory');
+        headerAdBtn.innerHTML = `<i class="fa-solid fa-arrow-left text-xs"></i><span>메인으로 돌아가기</span>`;
+
+        ['directory', 'jobs', 'living'].forEach(tab => {
+          const topBtn = document.getElementById(`navTab_${tab}`);
+          const btmBtn = document.getElementById(`btmNav_${tab}`);
+          if (topBtn) {
+            topBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0F2942] transition flex items-center justify-center gap-1.5';
+          }
+          if (btmBtn) {
+            btmBtn.className = 'flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 font-bold text-[11px]';
+          }
+        });
+        document.getElementById('btmNav_advertise').className = 'flex flex-col items-center justify-center py-1 rounded-xl bg-[#F0FDFA] text-[#0D9488] font-extrabold text-[11px]';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =====================================================================
+    // 메인 포털 유틸리티 & 히어로 배너
+    // =====================================================================
+    function renderHeroBanner() {
+      const s = HERO_SLIDES[state.heroIndex];
+      document.getElementById('heroBannerBody').innerHTML = `
+        <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 text-[#99F6E4] border border-white/20">
+          ${s.badge}
+        </span>
+        <h1 class="text-lg sm:text-2xl font-extrabold leading-snug tracking-tight">${s.title}</h1>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${s.desc}</p>
+        <div class="pt-1">
+          <button type="button" id="heroCtaBtn" class="px-4 py-2 rounded-xl bg-[#0D9488] hover:bg-[#14B8A6] text-white text-xs sm:text-sm font-extrabold shadow-xs transition inline-flex items-center gap-1.5">
+            <span>${s.ctaText}</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      `;
+      document.getElementById('heroCtaBtn').onclick = s.onClick;
+
+      document.getElementById('heroDots').innerHTML = HERO_SLIDES.map((_, i) => `
+        <button type="button" onclick="state.heroIndex=${i}; renderHeroBanner();" class="h-1.5 rounded-full transition-all ${i === state.heroIndex ? 'w-5 bg-[#14B8A6]' : 'w-1.5 bg-white/30'}"></button>
+      `).join('');
+    }
+
+    function nextHero() {
+      state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length;
+      renderHeroBanner();
+    }
+
+    function prevHero() {
+      state.heroIndex = (state.heroIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+      renderHeroBanner();
+    }
+
+    // 모바일 접이식 유틸리티 토글
+    function toggleMobileUtility(type) {
+      const ratePanel = document.getElementById('mobileUtilPanel_rate');
+      const ssmPanel = document.getElementById('mobileUtilPanel_ssm');
+      const rateChev = document.getElementById('mobileUtilChevron_rate');
+      const ssmChev = document.getElementById('mobileUtilChevron_ssm');
+
+      if (type === 'rate') {
+        const isHidden = ratePanel.classList.contains('hidden');
+        ratePanel.classList.toggle('hidden', !isHidden);
+        ssmPanel.classList.add('hidden');
+        rateChev.className = isHidden ? 'fa-solid fa-chevron-up ml-0.5 text-[10px]' : 'fa-solid fa-chevron-down ml-0.5 text-[10px]';
+        ssmChev.className = 'fa-solid fa-chevron-down text-[10px] text-slate-400';
+      } else {
+        const isHidden = ssmPanel.classList.contains('hidden');
+        ssmPanel.classList.toggle('hidden', !isHidden);
+        ratePanel.classList.add('hidden');
+        ssmChev.className = isHidden ? 'fa-solid fa-chevron-up text-[10px] text-[#0D9488]' : 'fa-solid fa-chevron-down text-[10px] text-slate-400';
+        rateChev.className = 'fa-solid fa-chevron-down ml-0.5 text-[10px]';
+      }
+    }
+
+    // 데스크톱 사이드바 & 모바일 환율 계산기 양방향 동기화
+    function syncCurrencyFrom(source, unit) {
+      const myrEl = source === 'desktop' ? document.getElementById('myrInput') : document.getElementById('mobileMyrInput');
+      const krwEl = source === 'desktop' ? document.getElementById('krwInput') : document.getElementById('mobileKrwInput');
+
+      if (unit === 'myr') {
+        const myr = parseFloat(myrEl.value) || 0;
+        const krw = Math.round(myr * 315);
+        document.getElementById('myrInput').value = myr;
+        document.getElementById('mobileMyrInput').value = myr;
+        document.getElementById('krwInput').value = krw;
+        document.getElementById('mobileKrwInput').value = krw;
+      } else {
+        const krw = parseFloat(krwEl.value) || 0;
+        const myr = (krw / 315).toFixed(2);
+        document.getElementById('krwInput').value = krw;
+        document.getElementById('mobileKrwInput').value = krw;
+        document.getElementById('myrInput').value = myr;
+        document.getElementById('mobileMyrInput').value = myr;
+      }
+    }
+
+    function applyQuickMyr(val) {
+      document.getElementById('myrInput').value = val;
+      document.getElementById('mobileMyrInput').value = val;
+      syncCurrencyFrom('desktop', 'myr');
+    }
+
+    // 누를 때마다 금액이 누적 합산되는 함수 (+100, +500, +1,000 RM)
+    function addQuickMyr(delta) {
+      const current = parseFloat(document.getElementById('myrInput').value) || 0;
+      const nextVal = Math.round((current + delta) * 100) / 100;
+      document.getElementById('myrInput').value = nextVal;
+      document.getElementById('mobileMyrInput').value = nextVal;
+      syncCurrencyFrom('desktop', 'myr');
+    }
+
+    // 금액 0으로 초기화 함수
+    function resetQuickMyr() {
+      document.getElementById('myrInput').value = 0;
+      document.getElementById('mobileMyrInput').value = 0;
+      document.getElementById('krwInput').value = 0;
+      document.getElementById('mobileKrwInput').value = 0;
+    }
+
+    function fillAndLookup(val, source = 'desktop') {
+      if (source === 'desktop') {
+        document.getElementById('ssmLookupInput').value = val;
+      } else {
+        document.getElementById('mobileSsmInput').value = val;
+      }
+      runSsmLookup(source);
+    }
+
+    function runSsmLookup(source = 'desktop') {
+      const inputEl = source === 'desktop' ? document.getElementById('ssmLookupInput') : document.getElementById('mobileSsmInput');
+      const box = source === 'desktop' ? document.getElementById('ssmLookupResult') : document.getElementById('mobileSsmResult');
+      const q = (inputEl?.value || '').trim();
+      if (!q) return;
+
+      const hit = SSM_DB[q];
+      if (hit && hit.valid) {
+        box.innerHTML = `<span class="text-[#0D9488] font-extrabold"><i class="fa-solid fa-circle-check mr-1"></i>정식등록: ${hit.company} (${hit.area})</span>`;
+      } else if (hit && !hit.valid) {
+        box.innerHTML = `<span class="text-rose-600 font-extrabold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${hit.title} — ${hit.note}</span>`;
+      } else {
+        box.innerHTML = `<span class="text-slate-600 font-semibold">입력하신 [${q}] 번호로 접수된 주의 신고 이력이 없습니다.</span>`;
+      }
+    }
+
+    // =====================================================================
+    // SUB-VIEW 1A: [업체] 16대 업종 4x4 그리드 & 디렉토리 렌더링
+    // =====================================================================
+    function renderCategoryGrid16() {
+      const container = document.getElementById('categoryGrid16');
+      container.innerHTML = CATEGORIES_16.map(cat => {
+        const active = state.selectedCat === cat;
+        const isAnchor = ANCHOR_CATEGORIES.has(cat);
+
+        let btnClass = 'text-left px-3 py-2.5 rounded-xl border text-xs font-extrabold transition flex items-center justify-between gap-1 ';
+        if (active) {
+          btnClass += 'bg-[#0F2942] text-white border-[#0F2942] shadow-2xs';
+        } else if (isAnchor) {
+          btnClass += 'bg-[#F0FDFA] hover:bg-[#CCFBF1]/70 text-[#0F2942] border-[#99F6E4]';
+        } else {
+          btnClass += 'bg-slate-50/70 hover:bg-white text-slate-700 border-slate-200 hover:border-[#0D9488]';
+        }
+
+        return `
+          <button type="button" onclick="selectBizCategory('${cat}')" class="${btnClass}">
+            <span class="truncate">${cat}</span>
+            ${isAnchor && !active ? `<span class="shrink-0 w-1.5 h-1.5 rounded-full bg-[#0D9488]" title="핵심 앵커 업종"></span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectBizCategory(cat) {
+      state.selectedCat = (state.selectedCat === cat && cat !== '전체') ? '전체' : cat;
+      renderCategoryGrid16();
+      renderDirectoryList();
+    }
+
+    function renderDirectoryList() {
+      const q = (document.getElementById('bizSearchInput')?.value || '').trim().toLowerCase();
+      const ssmOnly = !!document.getElementById('ssmOnlyCheckbox')?.checked;
+      const isAll = state.selectedCat === '전체';
+
+      document.getElementById('currentCategoryTitle').textContent = isAll ? '전체 업종 (16대 분야)' : state.selectedCat;
+      document.getElementById('resetCatBtn').classList.toggle('hidden', isAll);
+
+      let filtered = BUSINESSES.filter(b => {
+        const matchCat = isAll || b.category === state.selectedCat;
+        const matchSsm = !ssmOnly || b.ssmVerified;
+        const matchQ = !q ||
+          b.name.toLowerCase().includes(q) ||
+          b.category.toLowerCase().includes(q) ||
+          b.region.toLowerCase().includes(q) ||
+          b.summary.toLowerCase().includes(q);
+        return matchCat && matchSsm && matchQ;
+      });
+
+      // SLOT B 스폰서 최상단 고정 + 공정 셔플 정렬
+      const sponsors = filtered.filter(b => b.isSponsor).sort(() => Math.random() - 0.5).slice(0, 2);
+      const sponsorIds = new Set(sponsors.map(s => s.id));
+      const regulars = filtered.filter(b => !sponsorIds.has(b.id)).sort((a, b) => (b.ssmVerified ? 1 : 0) - (a.ssmVerified ? 1 : 0));
+      filtered = [...sponsors, ...regulars];
+
+      document.getElementById('bizCountBadge').textContent = filtered.length;
+      const listEl = document.getElementById('businessListContainer');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <p class="text-sm font-extrabold text-[#0F2942]">해당 업종·검색어에 등록된 업체가 없습니다</p>
+            <p class="text-xs text-slate-500">이 업종의 첫 번째 입점 파트너가 되어 보세요!</p>
+            <button type="button" onclick="navigateTo('advertise')" class="mt-2 px-4 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-extrabold">
+              입점 및 광고 안내 보기 →
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(b => {
+        const waClean = b.whatsapp.replace(/[^0-9]/g, '');
+        const waMsg = encodeURIComponent(`안녕하세요! KIM(koreaninmalaysia.com)에서 [${b.name}] 정보를 보고 문의드립니다.`);
+        return `
+          <article class="rounded-2xl p-4 sm:p-5 transition shadow-2xs ${
+            b.isSponsor
+              ? 'border-2 border-[#0D9488] bg-[#F0FDFA]/35'
+              : 'border border-slate-200 bg-white hover:border-[#0D9488]'
+          }">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex items-center flex-wrap gap-1.5">
+                ${b.isSponsor ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#0F2942] text-[#99F6E4]">SLOT B · 업종 상단 고정</span>` : ''}
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-[#0F2942]">${b.region}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-50 text-slate-600 border border-slate-200">${b.category}</span>
+              </div>
+              ${b.ssmVerified ? `
+                <span class="shrink-0 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">
+                  ✓ 정식사업자 인증
+                </span>
+              ` : `
+                <span class="shrink-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">일반 등록</span>
+              `}
+            </div>
+
+            <div onclick="openBusinessModal(${b.id})" class="cursor-pointer group">
+              <h3 class="text-base sm:text-lg font-extrabold text-[#0F2942] group-hover:text-[#0D9488] transition mb-1">${b.name}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">${b.summary}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="openBusinessModal(${b.id})" class="text-xs font-extrabold text-[#0F2942] hover:text-[#0D9488]">
+                상세정보 · 주소 보기 →
+              </button>
+              <div class="flex items-center gap-1.5 ml-auto">
+                <button type="button" onclick="copyText('${b.kakao}', '카카오톡 ID (${b.kakao})가 복사되었습니다.')" class="px-3 py-1.5 rounded-xl bg-[#FEE500] hover:bg-[#f5dc00] text-[#191919] text-xs font-extrabold flex items-center gap-1">
+                  <i class="fa-solid fa-comment"></i> 카톡 상담
+                </button>
+                <a href="https://wa.me/${waClean}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-extrabold flex items-center gap-1">
+                  <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openBusinessModal(id) {
+      const b = BUSINESSES.find(item => item.id === id);
+      if (!b) return;
+      const waClean = b.whatsapp.replace(/[^0-9]/g, '');
+      const waMsg = encodeURIComponent(`안녕하세요! KIM(koreaninmalaysia.com)에서 [${b.name}] 정보를 보고 문의드립니다.`);
+
+      document.getElementById('businessDetailContent').innerHTML = `
+        <div class="px-5 py-4 bg-[#0F2942] text-white flex items-center justify-between">
+          <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-[#0D9488]">${b.category}</span>
+          <button type="button" onclick="closeModal('businessDetailModal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="p-5 space-y-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-bold text-[#0D9488]">${b.region}</span>
+              ${b.ssmVerified ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">✓ SSM No. ${b.ssmNo}</span>` : ''}
+            </div>
+            <h3 class="text-xl font-extrabold text-[#0F2942]">${b.name}</h3>
+          </div>
+          <p class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 leading-relaxed">${b.details}</p>
+          <div class="text-xs space-y-1.5 bg-white p-3.5 rounded-2xl border border-slate-200">
+            <p><strong class="text-[#0F2942]">활동 지역/주소:</strong> ${b.address}</p>
+            <p><strong class="text-[#0F2942]">카카오톡 ID:</strong> ${b.kakao}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" onclick="copyText('${b.kakao}', '카카오톡 ID (${b.kakao})가 복사되었습니다.')" class="py-3 rounded-xl bg-[#FEE500] text-[#191919] font-extrabold text-sm flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-comment"></i> 카톡 ID 복사
+            </button>
+            <a href="https://wa.me/${waClean}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl bg-[#25D366] text-white font-extrabold text-sm flex items-center justify-center gap-1.5">
+              <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp 문의
+            </a>
+          </div>
+        </div>
+      `;
+      openModal('businessDetailModal');
+    }
+
+    // =====================================================================
+    // VIEW 2: 광고 안내 페이지 — 모바일/PC 실제 화면 목업 & SLOT A·B·C·D 선택
+    // =====================================================================
+    function setAdPreviewDevice(device) {
+      state.adDevice = device;
+      const mBtn = document.getElementById('adDeviceBtn_mobile');
+      const pBtn = document.getElementById('adDeviceBtn_pc');
+
+      if (device === 'mobile') {
+        mBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0F2942] text-white shadow-2xs transition flex items-center gap-1.5';
+        pBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0F2942] transition flex items-center gap-1.5';
+      } else {
+        pBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0F2942] text-white shadow-2xs transition flex items-center gap-1.5';
+        mBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0F2942] transition flex items-center gap-1.5';
+      }
+
+      renderAdPreviewDevice();
+      selectAdSlot(state.adSlot, false);
+    }
+
+    function renderAdPreviewDevice() {
+      const container = document.getElementById('adMockupContainer');
+      const cats8 = ['부동산·중개', '해외·귀국이사', '에어컨·홈케어', '국제학교·유학', '비자·법인', '한식당·반찬', '세무·회계', '차량·렌트'];
+
+      if (state.adDevice === 'mobile') {
+        container.innerHTML = `
+          <!-- 실제 KIM 모바일 화면 프레임 -->
+          <div class="w-full max-w-[330px] rounded-[2rem] bg-[#0F2942] p-2.5 shadow-xl border border-slate-700 animate-fadeIn">
+            <div class="rounded-[1.6rem] bg-[#F8FAFC] overflow-hidden">
+              <div class="bg-[#0F2942] text-white px-3.5 pt-2 pb-2">
+                <div class="w-12 h-1 bg-white/25 rounded-full mx-auto mb-1.5"></div>
+                <div class="flex items-center justify-between text-xs font-extrabold">
+                  <span><span class="text-[#14B8A6]">K</span> KIM · koreaninmalaysia.com</span>
+                  <span class="text-[10px] text-[#99F6E4]">모바일</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1 mt-1.5 bg-white/10 p-0.5 rounded-lg text-[10px] font-extrabold text-center">
+                  <span class="py-0.5 rounded bg-white text-[#0F2942]">업체</span>
+                  <span class="py-0.5 text-slate-300">구인구직</span>
+                  <span class="py-0.5 text-slate-300">생활정보</span>
+                </div>
+              </div>
+
+              <div id="adMobileScrollBox" class="p-2.5 space-y-2.5 max-h-[460px] overflow-y-auto">
+                <!-- 모바일 접이식 유틸리티 퀵바 -->
+                <div class="grid grid-cols-2 gap-1 text-[9px] font-extrabold text-[#0F2942]">
+                  <span class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-center">🪙 환율 계산기</span>
+                  <span class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-center">🛡️ 사업자·주의번호</span>
+                </div>
+
+                <!-- SLOT A -->
+                <div id="adMockSlot_A" onclick="selectAdSlot('A', false)" class="cursor-pointer rounded-2xl bg-gradient-to-br from-[#0F2942] to-[#0D9488] text-white p-3 transition-all">
+                  <span class="inline-block text-[9px] font-extrabold px-2 py-0.5 rounded bg-white/20 text-[#99F6E4] mb-1">SLOT A · 상단 메인 배너</span>
+                  <p class="text-xs font-extrabold leading-snug">몽키아라·KL 한인 정착 부동산 &amp; 비자 컨설팅</p>
+                  <p class="text-[10px] text-slate-200 mt-0.5">첫 화면 최상단 대형 배너 (순서대로 번갈아 노출)</p>
+                </div>
+
+                <!-- 직군 그리드 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-2 grid grid-cols-4 gap-1 text-center">
+                  ${cats8.map(c => `<span class="py-1 px-0.5 rounded bg-slate-50 text-[9px] font-bold text-slate-700 truncate">${c}</span>`).join('')}
+                </div>
+
+                <!-- SLOT B -->
+                <div id="adMockSlot_B" onclick="selectAdSlot('B', false)" class="cursor-pointer rounded-2xl bg-white border-2 border-[#0D9488] p-2.5 transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[9px] font-extrabold px-2 py-0.5 rounded bg-[#0D9488] text-white">SLOT B · 업종별 최상단 고정</span>
+                    <span class="text-[9px] font-extrabold text-[#0D9488]">✓ 정식사업자 인증</span>
+                  </div>
+                  <p class="text-xs font-extrabold text-[#0F2942]">쿨코리아 에어컨·홈케어</p>
+                  <p class="text-[10px] text-slate-600">업종 목록 맨 윗줄 강조 고정 · 카톡/WhatsApp 직통</p>
+                </div>
+
+                <!-- SLOT C: 실제 [생활정보] 탭 가이드 상세 페이지 하단 위치 그대로 재현 -->
+                <div id="adMockSlot_C" onclick="selectAdSlot('C', false)" class="cursor-pointer rounded-2xl bg-white border border-slate-200 overflow-hidden transition-all">
+                  <div class="bg-slate-100 px-2.5 py-1.5 border-b border-slate-200 flex items-center justify-between">
+                    <span class="text-[9px] font-extrabold text-[#0F2942]">[생활정보] 가이드 상세 본문 화면</span>
+                    <span class="text-[8px] font-bold text-slate-500">글 맨 아래 배치</span>
+                  </div>
+                  <div class="p-2.5 space-y-1.5">
+                    <p class="text-[10px] font-extrabold text-[#0F2942]">📖 말레이시아 콘도 2+1 보증금 계약 체크리스트</p>
+                    <p class="text-[9px] text-slate-500 leading-snug">...본문 가이드 설명이 끝나는 지점 바로 아래에 추천 업체 카드가 자동으로 붙습니다.</p>
+                    <div class="rounded-xl bg-[#F0FDFA] border border-[#0D9488] p-2">
+                      <span class="inline-block text-[8px] font-extrabold px-1.5 py-0.5 rounded bg-[#0F2942] text-[#99F6E4] mb-0.5">SLOT C · 정착 가이드 하단 추천</span>
+                      <p class="text-[11px] font-extrabold text-[#0F2942]">한솔 공인중개사 · 카톡/WhatsApp 바로문의</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SLOT D: 모바일에서는 좌우 여백 대신 리스트 하단 추천 카드로 자동 변환 -->
+                <div id="adMockSlot_D" onclick="selectAdSlot('D', false)" class="cursor-pointer rounded-2xl bg-amber-50/80 border border-amber-300 p-2.5 transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[9px] font-extrabold px-2 py-0.5 rounded bg-amber-500 text-white">SLOT D · 모바일 자동 전환 카드</span>
+                    <span class="text-[9px] font-bold text-amber-800">PC는 우측 날개 고정</span>
+                  </div>
+                  <p class="text-[11px] font-extrabold text-[#0F2942]">KL 원스톱 비자·법인 컨설팅</p>
+                  <p class="text-[9px] text-slate-600 mt-0.5">모바일에서는 화면이 좁아지지 않도록 하단 추천 배너로 자동 배치됩니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <!-- 실제 KIM PC 와이드 3단 브라우저 프레임 -->
+          <div class="w-full rounded-2xl bg-white border border-slate-300 shadow-lg overflow-hidden animate-fadeIn">
+            <div class="bg-slate-200 px-3 py-1.5 flex items-center justify-between border-b border-slate-300 text-[10px] font-bold text-slate-600">
+              <div class="flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="ml-2">https://koreaninmalaysia.com</span>
+              </div>
+              <span>PC 컴퓨터 3단 화면</span>
+            </div>
+
+            <div class="bg-white border-b border-slate-200 px-3.5 py-2 flex items-center justify-between text-[11px]">
+              <span class="font-extrabold text-[#0F2942]">KIM · Korean in Malaysia</span>
+              <div class="flex gap-1 bg-slate-100 p-0.5 rounded-lg font-extrabold">
+                <span class="px-2 py-0.5 rounded bg-[#0F2942] text-white">업체</span>
+                <span class="px-2 py-0.5 text-slate-600">구인구직</span>
+                <span class="px-2 py-0.5 text-slate-600">생활정보</span>
+              </div>
+            </div>
+
+            <!-- PC 3단 그리드: 좌측 유틸리티(3) + 중앙 피드(6) + 우측 SLOT D 날개 배너(3) -->
+            <div class="bg-[#F8FAFC] p-2.5 grid grid-cols-12 gap-2 items-start">
+              
+              <!-- 좌측 고정 유틸리티 사이드바 -->
+              <div class="col-span-3 space-y-2">
+                <div class="bg-white rounded-xl border border-slate-200 p-2 text-[9px]">
+                  <p class="font-extrabold text-[#0F2942] mb-1">🪙 환율 계산기</p>
+                  <div class="bg-slate-100 rounded px-1.5 py-1 font-bold text-slate-700">100 RM = ₩31,500</div>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 p-2 text-[9px]">
+                  <p class="font-extrabold text-[#0F2942] mb-1">🛡️ 사업자·주의번호</p>
+                  <div class="bg-[#F0FDFA] text-[#0D9488] rounded px-1.5 py-1 font-bold">정식사업자 즉시조회</div>
+                </div>
+              </div>
+
+              <!-- 중앙 메인 피드 (SLOT A · B · C) -->
+              <div class="col-span-6 space-y-2">
+                <!-- SLOT A -->
+                <div id="adMockSlot_A" onclick="selectAdSlot('A', false)" class="cursor-pointer rounded-xl bg-gradient-to-r from-[#0F2942] to-[#0D9488] text-white p-2.5 transition-all">
+                  <span class="inline-block text-[8px] font-extrabold px-1.5 py-0.5 rounded bg-white/20 text-[#99F6E4] mb-0.5">SLOT A · 상단 메인 배너</span>
+                  <p class="text-[11px] font-extrabold leading-tight">몽키아라·KL 한인 정착 부동산 &amp; 비자</p>
+                </div>
+
+                <!-- 16개 업종 그리드 축소 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-1.5 grid grid-cols-4 gap-1 text-center">
+                  ${cats8.map(c => `<span class="py-0.5 rounded bg-slate-50 text-[7px] font-bold text-slate-700 truncate">${c}</span>`).join('')}
+                </div>
+
+                <!-- SLOT B -->
+                <div id="adMockSlot_B" onclick="selectAdSlot('B', false)" class="cursor-pointer rounded-xl bg-white border-2 border-[#0D9488] p-2 transition-all">
+                  <span class="inline-block text-[8px] font-extrabold px-1.5 py-0.5 rounded bg-[#0D9488] text-white mb-0.5">SLOT B · 업종별 최상단 고정</span>
+                  <p class="text-[10px] font-extrabold text-[#0F2942]">쿨코리아 에어컨·홈케어</p>
+                </div>
+
+                <!-- SLOT C: [생활정보] 가이드 상세 페이지 하단 -->
+                <div id="adMockSlot_C" onclick="selectAdSlot('C', false)" class="cursor-pointer rounded-xl bg-[#F0FDFA] border border-[#99F6E4] p-2 transition-all">
+                  <span class="inline-block text-[8px] font-extrabold px-1.5 py-0.5 rounded bg-[#0F2942] text-[#99F6E4] mb-0.5">SLOT C · [생활정보] 가이드 본문 하단</span>
+                  <p class="text-[10px] font-extrabold text-[#0F2942]">가이드 글 읽은 직후 하단 추천 전문가 카드</p>
+                </div>
+              </div>
+
+              <!-- 우측 고정 사이드 날개 배너 (SLOT D) -->
+              <div id="adMockSlot_D" onclick="selectAdSlot('D', false)" class="col-span-3 cursor-pointer rounded-xl bg-white border-2 border-amber-400 p-2 space-y-1.5 transition-all">
+                <span class="block text-[8px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500 text-white text-center">SLOT D · PC 우측 고정</span>
+                <div class="bg-slate-50 rounded-lg p-1.5 border border-slate-200">
+                  <p class="text-[9px] font-extrabold text-[#0F2942] leading-tight">KL 원스톱 비자·법인</p>
+                  <p class="text-[8px] text-slate-500 mt-0.5">✓ 정식사업자 인증</p>
+                </div>
+                <div class="bg-slate-50 rounded-lg p-1.5 border border-slate-200">
+                  <p class="text-[9px] font-extrabold text-[#0F2942] leading-tight">브릿지 국제학교 입학</p>
+                  <p class="text-[8px] text-slate-500 mt-0.5">✓ 정식사업자 인증</p>
+                </div>
+                <p class="text-[8px] font-extrabold text-[#0D9488] text-center">월 RM 350 고정</p>
+              </div>
+
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function selectAdSlot(slotKey, scrollInside = true) {
+      state.adSlot = slotKey;
+      const info = AD_SLOTS_INFO[slotKey];
+
+      // 1. 4개 광고 자리 버튼 스타일 갱신 (A · B · C · D)
+      ['A', 'B', 'C', 'D'].forEach(key => {
+        const pill = document.getElementById(`adPill_${key}`);
+        if (!pill) return;
+        const badge = pill.querySelector('span:first-child');
+        const price = pill.querySelector('span:last-child');
+
+        if (key === slotKey) {
+          pill.className = 'text-left p-3.5 rounded-2xl border-2 border-[#0D9488] bg-[#F0FDFA] shadow-2xs transition';
+          if (badge) badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#0F2942] text-[#99F6E4]';
+          if (price) price.className = 'text-xs sm:text-sm font-extrabold text-[#0D9488]';
+        } else {
+          pill.className = 'text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0D9488] transition';
+          if (badge) badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700';
+          if (price) price.className = 'text-xs sm:text-sm font-extrabold text-slate-700';
+        }
+      });
+
+      // 2. 실제 화면 목업 내부 구좌 강조 (모바일·PC 모두 해당 자리로 스크롤 이동)
+      ['A', 'B', 'C', 'D'].forEach(key => {
+        const el = document.getElementById(`adMockSlot_${key}`);
+        if (!el) return;
+        el.classList.remove('ring-4', 'ring-amber-400', 'opacity-50');
+        if (key === slotKey) {
+          el.classList.add('ring-4', 'ring-amber-400');
+          if (scrollInside && state.adDevice === 'mobile') {
+            const box = document.getElementById('adMobileScrollBox');
+            if (box) box.scrollTo({ top: Math.max(0, el.offsetTop - 70), behavior: 'smooth' });
+          }
+        } else {
+          el.classList.add('opacity-50');
+        }
+      });
+
+      // 3. 우측 상세 설명 카드 및 하단 CTA 동기화 (추천 업종 문구 제거, 모바일/PC 작동 방식 명확 표시)
+      const inquiryText = `안녕하세요! KIM 광고 안내를 보고 문의드립니다.\n• 희망 자리: ${info.fullLabel}\n• 상호명: \n• 연락처: `;
+      const waHref = `https://wa.me/60120000000?text=${encodeURIComponent(inquiryText)}`;
+
+      document.getElementById('adSlotDetailCard').innerHTML = `
+        <div class="space-y-1">
+          <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-[#0F2942] text-[#99F6E4]">${info.code}</span>
+          <h3 class="text-xl font-extrabold text-[#0F2942]">${info.title}</h3>
+          <p class="text-base font-extrabold text-[#0D9488]">${info.price}</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-3 border border-[#99F6E4] text-xs sm:text-sm font-bold text-[#0F2942]">
+          ${info.analogy}
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${info.effect}</p>
+
+        <div class="text-xs text-[#0F2942] bg-white/90 rounded-xl p-3 border border-slate-200 flex items-start gap-2">
+          <i class="fa-solid fa-mobile-screen-button text-[#0D9488] mt-0.5"></i>
+          <span><strong>모바일 · PC 노출 안내:</strong> ${info.mobileNote}</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition">
+            <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp 문의
+          </a>
+          <button type="button" onclick="openAdKakaoModal()" class="py-2.5 px-3 rounded-xl bg-[#FEE500] hover:bg-[#f5dc00] text-[#191919] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-comment"></i> 카톡 문의
+          </button>
+        </div>
+      `;
+
+      document.getElementById('adFooterSlotLabel').textContent = info.fullLabel;
+      document.getElementById('adFooterWhatsappBtn').href = waHref;
+    }
+
+    function openAdKakaoModal() {
+      const info = AD_SLOTS_INFO[state.adSlot];
+      const msg = `안녕하세요! KIM 광고 안내를 보고 문의드립니다.\n• 희망 자리: ${info.fullLabel}\n• 상호명: \n• 연락처: `;
+      document.getElementById('adKakaoMsgBox').textContent = msg;
+      document.getElementById('copyAdKakaoBtn').onclick = () => {
+        copyText(msg, '문의 문구가 복사되었습니다! 카카오톡(@kim_malaysia)에 붙여넣기 해주세요.');
+      };
+      openModal('adKakaoModal');
+    }
+
+    // =====================================================================
+    // 공통 모달 & 클립보드 유틸리티
+    // =====================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function copyText(text, toastMessage) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = toastMessage;
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
