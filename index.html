@@ -307,12 +307,12 @@
         <!-- =============================================================== -->
         <div id="subView_directory" class="space-y-4 animate-fadeIn">
           
-          <!-- 16개 세부 업종 4x4 그리드 + 검색창 -->
+          <!-- 지역 필터 칩 바 + 16개 세부 업종 4x4 그리드 + 검색창 -->
           <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div>
-                <h2 class="text-base sm:text-lg font-extrabold text-[#0F2942]">말레이시아 한인 16대 업종 디렉토리</h2>
-                <p class="text-[11px] text-slate-500">주요 생활 필수 업종(에메랄드 강조) 및 전체 16개 분야를 바로 선택하세요.</p>
+                <h2 class="text-base sm:text-lg font-extrabold text-[#0F2942]">말레이시아 한인 지역 · 16대 업종 디렉토리</h2>
+                <p class="text-[11px] text-slate-500">거점 지역과 16개 세부 업종을 동시에(중복) 선택하여 맞춤 업체를 찾으세요.</p>
               </div>
               <div class="relative sm:w-64">
                 <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-2.5"></i>
@@ -320,25 +320,39 @@
                   type="text" 
                   id="bizSearchInput" 
                   oninput="renderDirectoryList()" 
-                  placeholder="업체명, 지역(몽키아라·PJ) 검색..." 
+                  placeholder="업체명, 키워드 검색..." 
                   class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#0D9488] bg-slate-50 focus:bg-white"
                 />
               </div>
             </div>
 
-            <!-- 4x4 (16개 업종) 그리드 컨테이너 -->
-            <div id="categoryGrid16" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+            <!-- 1층: 거점 지역 칩 바 (가로 스크롤 / 중복 필터링) -->
+            <div class="space-y-1.5">
+              <span class="text-[11px] font-extrabold text-slate-500 flex items-center gap-1">
+                <i class="fa-solid fa-location-dot text-[#0D9488]"></i> 거점 지역 선택 (업종과 중복 선택 가능)
+              </span>
+              <div id="regionFilterChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+
+            <!-- 2층: 4x4 (16개 업종) 그리드 컨테이너 -->
+            <div class="space-y-1.5">
+              <span class="text-[11px] font-extrabold text-slate-500 flex items-center gap-1">
+                <i class="fa-solid fa-grid-2 text-[#0D9488]"></i> 16대 세부 업종 선택
+              </span>
+              <div id="categoryGrid16" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+            </div>
           </section>
 
-          <!-- 디렉토리 결과 헤더 & 정식 사업자 필터 -->
+          <!-- 디렉토리 결과 헤더 & 선택된 중복 필터 알약(Pill) + 정식 사업자 필터 -->
           <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-            <div class="flex items-center gap-2">
-              <span id="currentCategoryTitle" class="text-sm sm:text-base font-extrabold text-[#0F2942]">전체 업종 (16대 분야)</span>
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span id="currentCategoryTitle" class="text-sm sm:text-base font-extrabold text-[#0F2942]">전체 지역 · 전체 업종</span>
               <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">
                 총 <span id="bizCountBadge">0</span>곳
               </span>
-              <button type="button" id="resetCatBtn" onclick="selectBizCategory('전체')" class="hidden text-[11px] font-bold text-slate-500 hover:text-[#0F2942] underline">
-                전체보기
+              <div id="activeDualFilterPills" class="flex items-center flex-wrap gap-1"></div>
+              <button type="button" id="resetCatBtn" onclick="resetDualFilters()" class="hidden text-[11px] font-bold text-slate-500 hover:text-[#0F2942] underline ml-1">
+                필터 초기화
               </button>
             </div>
             <div class="flex items-center gap-2.5">
@@ -797,6 +811,39 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
+              <label class="block text-xs font-extrabold text-[#0F2942] mb-1">1. 상호명 · 서비스명 *</label>
+              <input type="text" id="selfBizName" required oninput="updateSelfLivePreview()" placeholder="예: 몽키아라 서울치과" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#0D9488]" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-[#0F2942] mb-1">2. 대표 업종 (16대 분야) *</label>
+              <select id="selfBizCategory" onchange="updateSelfLivePreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#0D9488]"></select>
+            </div>
+          </div>
+
+          <!-- 활동 · 출장 가능 지역 다중 체크박스 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1.5">
+            <label class="block text-xs font-extrabold text-[#0F2942]">활동 · 출장 가능 지역 (중복 선택 가능) *</label>
+            <div id="selfBizRegionsCheckboxes" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-extrabold text-[#0F2942] mb-1">표기 지역명 (카드 노출용) *</label>
+              <input type="text" id="selfBizRegion" required oninput="updateSelfLivePreview()" placeholder="예: Mont Kiara · PJ 출장가능" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#0D9488]" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-[#0F2942] mb-1">영업시간 · 휴무일</label>
+              <input type="text" id="selfBizHours" oninput="updateSelfLivePreview()" placeholder="예: 월~토 09:30 - 18:30 (일요일 휴무)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#0D9488]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-[#0F2942] mb-1">한 줄 핵심 소개 (메인 목록 카드 노출) *</label>
+            <input type="text" id="selfBizSummary" required oninput="updateSelfLivePreview()" placeholder="예: 한국인 원장 직접 진료, 주말 예약 및 소아 교정 상담" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#0D9488]" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
               <label class="block text-xs font-extrabold text-[#0F2942] mb-1">상품 · 견적 제목 (우측 상담박스 표기)</label>
               <input type="text" id="selfBizPkgTitle" oninput="updateSelfLivePreview()" placeholder="예: 에어컨 완전 분해 케미컬 세척 & 점검" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#0D9488]" />
             </div>
@@ -932,6 +979,16 @@
   <!-- JavaScript 데이터 및 인터랙션 엔진 -->
   <!-- ===================================================================== -->
   <script>
+    // 0. 거점 지역 마스터 목록 (중복 필터링 및 사업자 다중 지역 선택용)
+    const REGIONS_LIST = [
+      '몽키아라·데사파크',
+      'KLCC·암팡',
+      'PJ·수방자야',
+      '조호르바루',
+      '페낭',
+      '전지역 출장가능'
+    ];
+
     // 1. 16개 세부 업종 목록
     const CATEGORIES_16 = [
       '부동산·공인중개', '해외·귀국이사', '에어컨·홈케어', '인테리어·시공',
@@ -1126,6 +1183,7 @@
         name: '한솔 공인중개사 (Hansol Realty)',
         category: '부동산·공인중개',
         region: 'Mont Kiara (몽키아라)',
+        regions: ['몽키아라·데사파크', 'KLCC·암팡'],
         isSponsor: true,
         adSlotCode: 'SLOT A · B',
         adStart: '2026.12.01',
@@ -1159,6 +1217,7 @@
         name: '쿨코리아 에어컨·홈케어',
         category: '에어컨·홈케어',
         region: 'Ara Damansara · PJ',
+        regions: ['몽키아라·데사파크', 'KLCC·암팡', 'PJ·수방자야', '전지역 출장가능'],
         isSponsor: true,
         adSlotCode: 'SLOT B',
         adStart: '2026.11.15',
@@ -1191,6 +1250,7 @@
         name: '대한 해외이사 · 귀국물류',
         category: '해외·귀국이사',
         region: 'Petaling Jaya (PJ)',
+        regions: ['몽키아라·데사파크', 'KLCC·암팡', 'PJ·수방자야', '조호르바루', '페낭', '전지역 출장가능'],
         isSponsor: false,
         journeyStep: 3,
         ssmVerified: true,
@@ -1208,6 +1268,7 @@
         name: '브릿지 국제학교 입학·유학원',
         category: '국제학교·유학',
         region: 'Desa ParkCity · MK',
+        regions: ['몽키아라·데사파크', 'PJ·수방자야', '페낭'],
         isSponsor: false,
         journeyStep: 3,
         ssmVerified: true,
@@ -1225,6 +1286,7 @@
         name: 'KL 원스톱 비자·법인 컨설팅',
         category: '비자·MM2H·법인',
         region: 'KLCC · PJ',
+        regions: ['몽키아라·데사파크', 'KLCC·암팡', 'PJ·수방자야', '전지역 출장가능'],
         isSponsor: false,
         journeyStep: 3,
         ssmVerified: true,
@@ -1242,6 +1304,7 @@
         name: '엄마손 서울반찬 & 한식당',
         category: '한식당·반찬배달',
         region: 'Mont Kiara (몽키아라)',
+        regions: ['몽키아라·데사파크', 'KLCC·암팡', 'PJ·수방자야'],
         isSponsor: false,
         journeyStep: 3,
         ssmVerified: true,
@@ -1259,6 +1322,7 @@
         name: '하나 세무·회계 법인 코리안데스크',
         category: '세무·회계·법률',
         region: 'KLCC',
+        regions: ['KLCC·암팡', '몽키아라·데사파크', '전지역 출장가능'],
         isSponsor: false,
         journeyStep: 3,
         ssmVerified: true,
@@ -1276,6 +1340,7 @@
         name: 'KLIA 공항픽업 & 한인 렌터카',
         category: '차량렌트·공항픽업',
         region: 'Mont Kiara · KL',
+        regions: ['몽키아라·데사파크', 'KLCC·암팡', 'PJ·수방자야', '전지역 출장가능'],
         isSponsor: false,
         journeyStep: 2,
         ssmVerified: false,
@@ -1293,6 +1358,7 @@
         name: '프로박 트로피카나 골프 레슨',
         category: '골프·스포츠 레슨',
         region: 'Petaling Jaya (PJ)',
+        regions: ['PJ·수방자야', '몽키아라·데사파크'],
         isSponsor: false,
         journeyStep: 2,
         ssmVerified: false,
@@ -1436,6 +1502,7 @@
       view: 'portal',         // 'portal' | 'advertise' | 'profile'
       portalTab: 'directory', // 'directory' | 'jobs' | 'living'
       heroIndex: 0,
+      selectedRegion: '전체',
       selectedCat: '전체',
       jobEpOnly: false,
       jobTopOnly: false,
@@ -1647,6 +1714,41 @@
       renderHeroBanner();
     }
 
+    function renderRegionFilterChips() {
+      const container = document.getElementById('regionFilterChips');
+      if (!container) return;
+
+      const items = ['전체', ...REGIONS_LIST];
+      container.innerHTML = items.map(reg => {
+        const isSelected = state.selectedRegion === reg;
+        return `
+          <button type="button" onclick="selectBizRegion('${reg}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border transition ${
+            isSelected
+              ? 'bg-[#0D9488] text-white border-[#0D9488] shadow-2xs'
+              : 'bg-slate-50 hover:bg-[#F0FDFA] text-slate-700 hover:text-[#0D9488] border-slate-200'
+          }">
+            ${reg === '전체' ? '전체 지역' : reg}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectBizRegion(reg) {
+      state.selectedRegion = (state.selectedRegion === reg && reg !== '전체') ? '전체' : reg;
+      renderRegionFilterChips();
+      renderDirectoryList();
+    }
+
+    function resetDualFilters() {
+      state.selectedRegion = '전체';
+      state.selectedCat = '전체';
+      const searchEl = document.getElementById('bizSearchInput');
+      if (searchEl) searchEl.value = '';
+      renderRegionFilterChips();
+      renderCategoryGrid16();
+      renderDirectoryList();
+    }
+
     function renderCategoryGrid16() {
       const grid = document.getElementById('categoryGrid16');
       if (!grid) return;
@@ -1679,34 +1781,54 @@
       const titleEl = document.getElementById('currentCategoryTitle');
       const countEl = document.getElementById('bizCountBadge');
       const resetBtn = document.getElementById('resetCatBtn');
+      const pillsEl = document.getElementById('activeDualFilterPills');
       if (!container) return;
 
       const query = (document.getElementById('bizSearchInput')?.value || '').trim().toLowerCase();
       const ssmOnly = !!document.getElementById('ssmOnlyCheckbox')?.checked;
 
-      if (titleEl) titleEl.textContent = state.selectedCat === '전체' ? '전체 업종 (16대 분야)' : state.selectedCat;
-      if (resetBtn) resetBtn.classList.toggle('hidden', state.selectedCat === '전체');
+      const regLabel = state.selectedRegion === '전체' ? '전체 지역' : state.selectedRegion;
+      const catLabel = state.selectedCat === '전체' ? '전체 업종' : state.selectedCat;
+      if (titleEl) titleEl.textContent = `${regLabel} · ${catLabel}`;
+
+      const hasDualFilter = state.selectedRegion !== '전체' || state.selectedCat !== '전체' || query.length > 0;
+      if (resetBtn) resetBtn.classList.toggle('hidden', !hasDualFilter);
+
+      if (pillsEl) {
+        let pillsHtml = '';
+        if (state.selectedRegion !== '전체') {
+          pillsHtml += `<button type="button" onclick="selectBizRegion('전체')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0D9488] text-white text-[11px] font-extrabold">${state.selectedRegion} ✕</button>`;
+        }
+        if (state.selectedCat !== '전체') {
+          pillsHtml += `<button type="button" onclick="selectBizCategory('전체')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0F2942] text-white text-[11px] font-extrabold">${state.selectedCat} ✕</button>`;
+        }
+        pillsEl.innerHTML = pillsHtml;
+      }
 
       const filtered = BUSINESSES.filter(b => {
         if (b.isHidden) return false;
+        const bizRegions = b.regions || [b.region];
+        const matchReg = state.selectedRegion === '전체' || bizRegions.includes(state.selectedRegion);
         const matchCat = state.selectedCat === '전체' || b.category === state.selectedCat;
         const matchSsm = !ssmOnly || b.ssmVerified;
         const matchQuery = !query ||
           b.name.toLowerCase().includes(query) ||
           b.category.toLowerCase().includes(query) ||
           b.region.toLowerCase().includes(query) ||
+          bizRegions.some(r => r.toLowerCase().includes(query)) ||
           b.summary.toLowerCase().includes(query);
-        return matchCat && matchSsm && matchQuery;
+        return matchReg && matchCat && matchSsm && matchQuery;
       });
 
+      // SLOT B 스마트 노출 규칙: 선택된 [지역] 또는 [업종] 필터 조건에 맞는 SLOT B 스폰서 업체가 최상단 고정
       filtered.sort((a, b) => (b.isSponsor ? 1 : 0) - (a.isSponsor ? 1 : 0));
       if (countEl) countEl.textContent = filtered.length;
 
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
-            <p class="text-sm font-extrabold text-[#0F2942]">조건에 맞는 등록 업체가 없습니다</p>
-            <button type="button" onclick="selectBizCategory('전체')" class="px-4 py-2 rounded-xl bg-[#0F2942] text-white text-xs font-extrabold">전체 업종 보기</button>
+            <p class="text-sm font-extrabold text-[#0F2942]">선택하신 [${regLabel} + ${catLabel}] 조건에 맞는 등록 업체가 없습니다</p>
+            <button type="button" onclick="resetDualFilters()" class="px-4 py-2 rounded-xl bg-[#0F2942] text-white text-xs font-extrabold">지역·업종 필터 초기화</button>
           </div>
         `;
         return;
@@ -1715,6 +1837,7 @@
       container.innerHTML = filtered.map(b => {
         const waClean = (b.whatsapp || '').replace(/[^0-9]/g, '');
         const waMsg = encodeURIComponent(`안녕하세요! KIM(koreaninmalaysia.com)에서 [${b.name}] 정보를 보고 문의드립니다.`);
+        const extraRegions = (b.regions || []).slice(0, 3);
         return `
           <article class="rounded-2xl p-4 sm:p-5 transition shadow-2xs ${
             b.isSponsor
@@ -1723,9 +1846,10 @@
           }">
             <div class="flex items-start justify-between gap-2 mb-2">
               <div class="flex items-center flex-wrap gap-1.5">
-                ${b.isSponsor ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#0F2942] text-[#99F6E4]">SLOT B · 추천</span>` : ''}
+                ${b.isSponsor ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#0F2942] text-[#99F6E4]">SLOT B · 지역·업종 상단추천</span>` : ''}
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-[#0F2942]">${b.region}</span>
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-50 text-slate-600 border border-slate-200">${b.category}</span>
+                ${extraRegions.map(r => `<span class="hidden sm:inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#F0FDFA] text-[#0F766E]">#${r}</span>`).join('')}
               </div>
               ${b.ssmVerified
                 ? `<span class="shrink-0 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]">✓ 정식사업자 인증</span>`
@@ -1828,6 +1952,7 @@
 
     window.onload = function() {
       renderHeroBanner();
+      renderRegionFilterChips();
       renderCategoryGrid16();
       renderDirectoryList();
       renderJobsList();
@@ -2183,6 +2308,17 @@
         catSelect.innerHTML = CATEGORIES_16.map(c => `<option value="${c}">${c}</option>`).join('');
       }
 
+      const regBox = document.getElementById('selfBizRegionsCheckboxes');
+      const checkedRegions = editBiz?.regions || ['몽키아라·데사파크'];
+      if (regBox) {
+        regBox.innerHTML = REGIONS_LIST.map(r => `
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 cursor-pointer text-xs font-bold text-[#0F2942]">
+            <input type="checkbox" name="selfBizRegionChecks" value="${r}" ${checkedRegions.includes(r) ? 'checked' : ''} onchange="updateSelfLivePreview()" class="rounded text-[#0D9488]" />
+            <span>${r}</span>
+          </label>
+        `).join('');
+      }
+
       const titleEl = document.getElementById('selfRegModalTitle');
       const submitBtn = document.getElementById('selfRegSubmitBtn');
       const editIdInput = document.getElementById('selfEditBizId');
@@ -2228,6 +2364,9 @@
         if (editIdInput) editIdInput.value = '';
         document.getElementById('selfRegForm').reset();
         document.getElementById('selfBizPin').value = '1234';
+        if (regBox) {
+          regBox.querySelectorAll('input[type="checkbox"]').forEach((cb, i) => { cb.checked = i === 0; });
+        }
       }
 
       updateSelfLivePreview();
@@ -2296,7 +2435,9 @@
       const editId = document.getElementById('selfEditBizId').value;
       const name = document.getElementById('selfBizName').value.trim();
       const category = document.getElementById('selfBizCategory').value;
-      const region = document.getElementById('selfBizRegion').value.trim();
+      const selectedRegions = Array.from(document.querySelectorAll('input[name="selfBizRegionChecks"]:checked')).map(cb => cb.value);
+      const regions = selectedRegions.length > 0 ? selectedRegions : ['몽키아라·데사파크'];
+      const region = document.getElementById('selfBizRegion').value.trim() || regions[0];
       const hours = document.getElementById('selfBizHours').value.trim() || '월~토 09:30 - 18:30';
       const summary = document.getElementById('selfBizSummary').value.trim();
       const pkgTitle = document.getElementById('selfBizPkgTitle').value.trim() || `${category} 맞춤 상담 및 서비스`;
@@ -2327,7 +2468,7 @@
       ].filter(f => f.q || f.a);
 
       const updatedFields = {
-        name, category, region, hours, summary, pkgTitle, pkgPrice, details, address, kakao, whatsapp, pin, ssmNo,
+        name, category, region, regions, hours, summary, pkgTitle, pkgPrice, details, address, kakao, whatsapp, pin, ssmNo,
         ...(highlights.length > 0 ? { highlights } : {}),
         ...(rawSteps.length > 0 ? { steps: rawSteps } : {}),
         ...(rawFaqs.length > 0 ? { faqs: rawFaqs } : {})
